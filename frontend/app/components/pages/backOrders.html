@@ -1,0 +1,77 @@
+<div id="page_content">
+
+    
+
+    <div id="page_content_inner">
+
+        <div class="md-card">
+            <div class="md-card-toolbar">
+<h3 class="md-card-toolbar-heading-text large" id="invoice_name">
+                             <a ng-if="dSession.Perfil > 1" ui-sref="restricted.pages.contact_list"> Clientes </a> > Back Orders
+
+        </h3>
+        
+    </div>
+            <div class="md-card-content">
+                <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
+                    <div class="uk-width-medium-5-12 uk-row-first">
+<label for="fechaini">Desde</label>
+                    <input id="fechaini" class="md-input ng-scope ng-isolate-scope md-input-processed"  ng-model="d.fechaini"  md-input="" type="date" >
+                                     </div>
+                    <div class="uk-width-medium-5-12">
+<label for="fechafin">Hasta</label>
+                    <input id="fechafin" class="md-input ng-scope ng-isolate-scope md-input-processed"  ng-model="d.fechafin"  md-input="" type="date" >
+                                       </div>
+                    <div class="uk-width-medium-1-6">
+<label for="fechafin"> &nbsp;&nbsp; </label><br/>
+<button class="md-btn md-btn-wave " ng-click="getBackOrders(d)"><i class="fa fa-search"></i></button>
+                    </div>
+                    
+                </div>
+                 
+            
+                <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        
+                        
+                        <table  class="uk-table uk-table-striped"  style="font-size: 10px" >
+                            <tbody ng-repeat='h in Headers'>
+                                <tr  >
+                                <!-- 0006 ELECTRICA AUTOMOTRIZ S.A. DE C Ordenado Embarcado Pendiente P/U Venta Disponible a 24/05/2019 -->
+                                <th style=" background-color: #89bfc9; color: black  " >{{h.Custid}}</th>
+                                <th style=" background-color: #89bfc9; color: black  " colspan="4">{{h.Name}}</th>
+                                <th style=" background-color: #89bfc9; color: black  " >Ordenado</th>
+                                <th style=" background-color: #89bfc9; color: black  " >Embarcado</th>
+                                <th style=" background-color: #89bfc9; color: black  " >Pendiente</th>
+                                <th ng-if="dSession.Perfil > 1" style=" background-color: #89bfc9; color: black  " >P/U</th>
+                                <th ng-if="dSession.Perfil > 1" style=" background-color: #89bfc9; color: black  "  >Venta</th>
+                                <th style=" background-color: #89bfc9; color: black  " >Disponible</th>
+                                <th style=" background-color: #89bfc9; color: black  " >Class</th>
+                            </tr>
+                            <tr ng-repeat="ord in Detalle " ng-if='h.Custid==ord.Custid'>
+                                <td>{{ord.OrdNbr}}</td>
+                                <td>{{ord.ReqDate}}</td>
+                                <td>{{ord.invtid}}</td>
+                                <td colspan="2">{{ord.Descr}}</td>
+                                <td>{{ord.QtyOrd}}</td>
+                                <td>{{ord.QtyShip}}</td>
+                                <td>{{ord.QtyOrd-ord.QtyShip}}</td>
+                                <td ng-if="dSession.Perfil > 1">{{ord.CurySlsPrice}}</td>
+                                <td ng-if="dSession.Perfil > 1">{{ord.CurySlsPrice * (ord.QtyOrd-ord.QtyShip)}}</td>
+                                <td>{{ord.QtyAvail}}</td>
+                                <td>{{ord.class}}</td>
+                            </tr>
+                            
+                            </tbody>
+                            
+                        </table>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,126 @@
+<div id="page_content" ng-init="viewSeguimientoTickets()">
+    <div id="page_content_inner">
+<style>
+.boxItem { 
+  display: inline-block;
+  border: 3px solid black;
+  padding: 1em;  
+  margin-right: 25em;
+  position: relative;
+}
+.boxItem:before,
+.boxItem:after
+{
+  content:'';
+  width:25em;
+  border-bottom:4px solid;
+  position:absolute;
+  top:50%;
+
+}
+:before {
+  right:100%;
+}
+.boxItem:first-of-type:before,
+.boxItem:last-of-type:after {
+  display:none;
+}
+.boxContainer {
+  white-space:nowrap; 
+  text-align:center;
+}
+body {
+}
+
+</style>
+<style>
+    .small{ font-size: 8px;}
+</style>
+        <div class="md-card uk-margin-medium-bottom">
+            <div class="md-card-content" ng-if="!factura">
+<div class="uk-grid" data-uk-grid-margin=""> 
+    <div class="uk-width-medium-7-10 uk-row-first">
+                        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+                                  <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > Atención a Clientes
+        </h3>
+                    </div>
+                    <div class="uk-width-large-3-10  uk-width-small-1-1">
+<div class="uk-input-group">
+                            <label>Buscar Ticket o Factura:</label>
+                            <input type="text" class="md-input" ng-model="search"  md-input="">
+                            <span class="uk-input-group-addon">
+                                <span class="md-btn"  ><i class="fa fa-search"></i></span></span>
+                          </div>
+                    </div>
+                </div>
+                    <div class="uk-width-medium-1-1">
+                        Para hacer una reclamación, hacer clic sobre el boton "Aclarar".
+                    </div>
+               
+                <table class="uk-table uk-table-bordered uk-table-striped">
+                    <thead>
+                    <tr>
+                        <th>Factura</th>
+                        <th>Fecha Registro</th>
+                        <th>Ticket</th>
+                        <th>Cliente</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr ng-repeat="lf in listaTickets | filter:search">
+                        <td>{{lf.factura}}</td>
+                        <td>{{lf.fcaptura}}</td>
+                        <td>
+                            <a data-uk-modal="{target:'#modal_overflow'}"  ng-click="mostrarDetalleTicket(lf)" style="cursor:pointer" >{{lf.idHeader}}<div></div></a>
+                            
+                            
+                        <td>{{lf.cliente}}</td>
+                        <td>
+                            <a ng-if="lf.valido=='SI'" class="md-btn md-btn-mini md-btn-flat-success md-btn-wave-light waves-effect waves-button waves-light" style="color: #000 " href="javascript:void(0)" ng-click="goReclamar(lf.factura)">{{lf.status}}</a></td>
+                    </tr></tbody>
+                </table>
+            </div>
+            
+            <div id="modal_overflow" class="uk-modal" >
+    <div class="uk-modal-dialog" >
+        <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+        <div class="uk-overflow-container">
+            Ticket No.: <strong>{{dT.idHeader}}</strong>   Factura:<strong> {{dT.Factura}} </strong> <br/>
+            Cliente: <strong>{{dT.cliente}}</strong>   Vendedor: <strong> {{dT.vendedor}} </strong> <br/>
+            
+            
+             <hr>
+             <table class="uk-table uk-table-striped">
+                 <thead>
+                 <tr >
+                     <th>CODIGO</th>
+                     <th>RAZON</th>
+                     <th>DESCR</th>
+                     <th>PEDIDO</th>
+                     <th>ACLARACION</th>
+                     <th>APROBADA</th>
+                     <th>STATUS</th>
+                 </tr>
+                 </thead>
+                 <tbody ng-repeat="dh in deTail">
+                 <tr >
+                     <td> <span style="font-weight: bold ">{{dh.codigo}}</span></td>
+                     <td>{{dh.reasonCD}}</td>
+                     <td>{{dh.descr}}</td>
+                     <td>{{dh.cantidadPedida}}</td>
+                     <td>{{dh.cantidadAclaracion}}</td>
+                     <td>{{dh.cantidadAprobada}}</td>
+                     <td>{{dh.status}}</td>
+                 </tr>
+                 <tr><td colspan="7" style="font-size:11px">{{dh.Descripcion}}</td></tr>
+                 </tbody>
+             </table>
+        </div>
+    </div>
+</div>
+        </div>
+    
+
+</div>
+</div>
+    

@@ -1,0 +1,26 @@
+# =============================================================================
+# .dockerignore — calderon-front
+# =============================================================================
+
+# Control de versiones
+.git
+.gitignore
+
+# Docker (solo el Dockerfile, NO la carpeta docker/ porque el build la necesita)
+Dockerfile
+.dockerignore
+
+# Node (no hay build process, pero por si acaso)
+node_modules/
+npm-debug.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Documentación
+*.md
+README*

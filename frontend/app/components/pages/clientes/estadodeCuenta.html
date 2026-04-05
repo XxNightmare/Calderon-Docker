@@ -1,0 +1,103 @@
+<div id="page_content" ng-init="checkSession()">
+    <style>
+        .normal{ color:black}
+        .warning{ color: red}
+        #page_content_inner{padding: 0px}
+    </style>
+    <div id="page_content_inner">
+            <div class="md-card" ng-controller="cliente_estadoCuenta">
+                <div class="md-card-toolbar">
+                    <div class="md-card-toolbar-actions "  >
+            <i  class="md-icon material-icons uk-hidden-small "  data-uk-tooltip="{pos:'bottom'}" title="Descargar Estado de Cuenta en PDF"   ng-click="estadoCuentaEnviar()" > &#xe2c4 </i>
+            <i  class="md-icon material-icons uk-hidden-small "  data-uk-tooltip="{pos:'bottom'}" title="Enviar Estado de Cuenta por e-mail en PDF" data-uk-modal="{target:'#aCorreo'}" ng-click="estadoCuentaEnviar()"  print-message="Enviar esta cotizacion al correo registrado del cliente?">&#xe158;</i>
+
+            <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right'}">
+                <i class="md-icon material-icons">&#xE5D4;</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav  " >
+                        <li ng-if="cotizacion.status==1"> <a data-uk-modal="{target:'#aCorreo'}" ng-click="estadoCuentaEnviar()" > <i class="md-icon material-icons"  >&#xe158;</i>Enviar</a></li>
+                        <li ng-if="cotizacion.status==1"> <a  ng-click="estadoCuentaEnviar()"> <i class="md-icon material-icons"  >  &#xe2c4  </i>Descargar</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+<h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+    <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> <i class="fa fa-list"></i> </a> >  <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente | limitTo :40 }}  <span style="font-weight: bold">{{dSession.custid}}</span></a>
+        </h3>
+        
+    </div>
+            <div class="md-card-content">
+                <div class="uk-grid" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        Balance
+                    <div class="uk-overflow-container">
+                        
+                        <table class=" uk-table uk-table-striped uk-text-nowrap" style="font-size:12px; font-weight: bold">
+                            <tr>
+                                <th colspan="1">Condiciones de Crédito:</th><th>
+                                    {{Totales.Condiciones}}
+                                </th><th></th><th></th><th></th>
+                            </tr>
+                            <tr style="background-color: #949494; color: white">
+                                <th style="padding:5px">Saldo Total</th>
+                                <th style="padding:5px">Límite Crédito</th>
+                                <th style="padding:5px">Disponible</th>
+                                <th style="padding:5px">x Vencer</th>
+                                <th style="padding:5px">Vencido</th>
+                            </tr>
+                            <tr>
+                                <td>{{Totales.SaldoTotal | currency}}</td>
+                                <td> {{Totales.LimiteCredito | currency}}</td>
+                                <td ng-class="{'uk-text-success' :  (Totales.LimiteCredito - Totales.SaldoTotal) <0, 'uk-text-primary' : (Totales.LimiteCredito - Totales.SaldoTotal) > 0 }">{{(Totales.LimiteCredito - Totales.SaldoTotal) | currency}}</td>
+                                <td>{{(Totales.xVencer) | currency}}</td>
+                                <td >{{(Totales.Vencido) | currency}}</td>
+                            </tr>                        </table>
+                        
+                       <table  class="uk-table uk-table-striped " cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <th style="padding:5px">Tipo</th>
+                           <th>Factura</th>
+                           <th>Fecha</th>
+                            <th>F. Vence</th>
+                            <th>Status</th>
+                            <th>Monto</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </thead>
+                    <tfoot>
+                        <tr>
+                           <th style="padding:5px">Tipo</th>
+                            <th>Factura</th>
+                           <th>Fecha</th>
+                            <th>F. Vence</th>
+                            <th>Status</th>
+                            <th>Monto</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </tfoot>
+                    <tbody>
+                        <tr ng-repeat="d in eCuenta">
+                                <td >{{d.Tipo}}</td>
+                                <td class="uk-text-center">{{d.Documento}}</td>
+                                <td class="uk-text-center">{{d.Fecha}}</td>
+                                <td class="uk-text-center" >{{d.Vencimiento}}</td>
+                                <td class="uk-text-center"><span ng-class="{'uk-badge': d.Tipo === 'NotaCredito',  'uk-badge uk-badge-success': (d.Tipo === 'Factura' && d.Estatus==='Vencida')}">{{d.Estatus}}</span></td>
+                                <td class="uk-text-center">{{d.Monto | number : 2}}</td>
+                                <td class="uk-text-center">{{d.Saldo | number : 2}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                        
+                        
+                        
+                        
+                        
+                        
+                           
+                    </div>
+                    
+                </div>
+            </div>
+            </div></div></div></div>

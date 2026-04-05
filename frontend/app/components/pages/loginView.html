@@ -1,0 +1,82 @@
+    <div class="login_page_wrapper">
+        <div class="md-card" id="login_card">
+            <div class="login_heading" style="padding-top:15px;padding-left:5px; padding-right: 5px">
+                    <img src="assets/img/logo_main.png">
+                </div>
+            <hr>
+            
+            <div class="md-card-content large-padding" id="login_form">
+                <div  ng-if="showPreloader == 1" class="uk-overflow-container">
+                                        <preloader large width="64" height="64"></preloader>
+                                    </div>
+                {{nombre}}
+                <form ng-submit="login($event, lDatos)">
+                    <div class="uk-form-row">
+                        <label for="login_username">Usuario</label>
+                        <input class="md-input" type="text" required="required" ng-minlength="2" id="login_username" ng-model="lDatos.login_username" md-input />
+                    </div>
+                    <div class="uk-form-row">
+                        <label for="login_password">Contraseña</label>
+                        <input class="md-input" type="password" required="required" ng-minlength="4" id="login_password" ng-model="lDatos.login_password" md-input />
+                    </div>
+                    <div class="uk-margin-medium-top">
+                        <button ng-if="lDatos.login_username && lDatos.login_password" type="submit"  class="md-btn md-btn-success md-btn-block md-btn-large" >Entrar</button>
+                    </div>
+                    
+                    <div class="uk-margin-top">
+                        <a href="#" id="login_help_show" class="uk-float-right" ng-click="loginHelp($event)">Necesitas Ayuda?</a>
+                        
+                    </div>
+                </form>
+            </div>
+            <div class="md-card-content large-padding uk-position-relative" id="login_help" style="display: none">
+                <button type="button" class="uk-position-top-right uk-close uk-margin-right uk-margin-top back_to_login" ng-click="backToLogin($event)"></button>
+                <h2 class="heading_b uk-text-success">No puedes entrar?</h2>
+                <p style="text-align: justify">Aquí está la información para volver a ingresar a su cuenta lo más rápido posible.</p>
+                <p style="text-align: justify">Primero, intente lo más fácil: si recuerda su contraseña pero no está funcionando, asegúrese de que el Bloqueo de mayúsculas esté desactivado, y de que su nombre de usuario esté escrito correctamente, y luego intente de nuevo.</p>
+                <p style="text-align: justify">Si su contraseña todavía no funciona, es hora de  <a href="#" id="password_reset_show" ng-click="passwordReset($event)">pedir un reenvío de su contraseña.</a>.</p>
+            </div>
+            <div class="md-card-content large-padding" id="login_password_reset" style="display: none">
+                <button type="button" class="uk-position-top-right uk-close uk-margin-right uk-margin-top back_to_login" ng-click="backToLogin($event)"></button>
+                <h2 class="heading_a uk-margin-large-bottom"  >Reenviar mi contraseña</h2>
+                <form >
+                    <div class="uk-form-row">
+                        <label for="login_email_reset">Numero de Cliente</label>
+                        <input class="md-input" required="required" type="text" id="login_email_reset" ng-model="clienteNo" md-input />
+                    </div>
+                    <p style="text-align: justify; font-style: normal; font-size: 10px">Enviaremos un correo electrónico, a la direccion de correo registrada con la contraseñ Actual.</p>
+
+                    <div class="uk-margin-medium-top"><!-- ui-sref="restricted.dashboard" -->
+                        <button  type="submit" class="md-btn md-btn-primary md-btn-block" ng-click='reenvioPassword()' >Reenviar contraseña</button>
+                    </div>
+
+                </form>
+            </div>
+            <div class="md-card-content large-padding" id="register_form" style="display: none">
+                <button type="button" class="uk-position-top-right uk-close uk-margin-right uk-margin-top back_to_login" ng-click="backToLogin($event)"></button>
+                <h2 class="heading_a uk-margin-medium-bottom">Crear una cuenta</h2>
+                <form>
+                    <div class="uk-form-row">
+                        <label for="register_username">Usuario</label>
+                        <input class="md-input" type="text" id="register_username" ng-model="register_username" md-input />
+                    </div>
+                    <div class="uk-form-row">
+                        <label for="register_password">Contraseña</label>
+                        <input class="md-input" type="password" id="register_password" ng-model="register_password" md-input />
+                    </div>
+                    <div class="uk-form-row">
+                        <label for="register_password_repeat">Repeat Password</label>
+                        <input class="md-input" type="password" id="register_password_repeat" ng-model="register_password_repeat" md-input />
+                    </div>
+                    <div class="uk-form-row">
+                        <label for="register_email">E-mail</label>
+                        <input class="md-input" type="text" id="register_email" ng-model="register_email" md-input />
+                    </div>
+                    <div class="uk-margin-medium-top">
+                        <a ui-sref="restricted.dashboard" class="md-btn md-btn-primary md-btn-block md-btn-large">Registrarse</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+    </div>

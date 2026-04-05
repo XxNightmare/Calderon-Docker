@@ -1,0 +1,81 @@
+<div id="page_content">
+
+    
+
+    <div id="page_content_inner">
+
+        <div class="md-card">
+            <div class="md-card-toolbar">
+                <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+                             <a ng-if="dSession.Perfil > 1" ui-sref="restricted.pages.contact_list"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span> </a> > Rastreo de Pedidos
+
+        </h3>
+        
+    </div>
+            <div class="md-card-content">
+                
+                <div class="md-input-wrapper" ng-if="OrdNbr == 0">
+                 <label for="search">Orden, Factura, Embarque, Envio, Metodo...</label>
+                    <input id="search" class="md-input ng-scope ng-isolate-scope md-input-processed"  ng-model="filtro"  md-input="" type="search">
+                    </div>    
+               <div class="md-input-wrapper" ng-if="OrdNbr != 0 ">
+                   <a href="" ui-sref="restricted.pages.rastreoPedidos({invoiceId:0, ShipperId:0})"> Regresar a la Lista</a>
+                  </div> 
+            
+                <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                    <div class="uk-width-medium-9-12">
+                        
+                        <table ng-if="OrdNbr == 0" class="uk-table uk-table-striped" style="font-size: 10px">
+                            <tr>
+                                <th>Orden</th><th>Factura</th><th>Embarque</th><th>Fecha Orden</th><th>Fecha Factura</th><th>Monto</th><th>Envio</th><th>Metodo</th>
+                            </tr><tr ng-repeat="ord in listaOrdenes ">
+                                <td><a href="" ui-sref="restricted.pages.rastreoPedidos({invoiceId:ord.OrdNbr, shipperid:ord.ShipperID})"  >{{ord.OrdNbr}}</a></td><td>{{ord.InvcNbr}}</td><td>{{ord.ShipperID}}</td><td>{{ord.FechaOrden}}</td><td>{{ord.fechaFactura}}</td><td>{{ord.Monto}}</td><td>{{ord.ShiptoID}}</td><td>{{ord.Metodo}}</td>
+                            </tr>
+                        </table>
+                        <table ng-if="OrdNbr !== '0'" class="uk-table uk-table-striped" style="font-size: 10px">
+                            <tr>
+                                <th>SiteId</th><th>Código</th><th>Descripcion</th><th>P.U.</th><th>Cantidad</th><th>Total</th>
+                            </tr><tr ng-repeat="ord in listaOrdenes">
+                                <td>{{ord.SiteId}}</td><td>{{ord.Invtid}}</td><td>{{ord.descripcion}}</td><td>{{ord.precioUnitario}}</td><td>{{ord.cantidad}}</td><td>{{ord.subtotal}}</td>
+                            </tr>
+                            <tr >
+                                <td colspan="5" style="text-align: right; font-weight: bold">Subtotal:</td><td style="text-align: right; font-weight: bold">{{TotalOrden.subtotal }}</td>
+                            </tr>
+                            <tr >
+                                <td colspan="5" style="text-align: right; font-weight: bold">IVA:</td><td style="text-align: right; font-weight: bold">{{TotalOrden.iva }}</td>
+                            </tr>
+                            <tr >
+                                <td colspan="5" style="text-align: right; font-weight: bold">Total:</td><td style="text-align: right; font-weight: bold">{{TotalOrden.total }}</td>
+                            </tr>
+                        </table>
+                        
+                    </div>
+                    <div class="uk-width-medium-3-12">
+                        <div class="uk-margin-medium-bottom">
+                            <p>
+                                Status:
+                                <span class="uk-text-upper uk-margin-small-left uk-badge">
+                                    {{Header.Status}}
+                                </span>
+                            </p>
+                            <p>
+                                Factura:
+                                <span class="uk-badge uk-badge-outline uk-text-upper uk-margin-small-left">{{Header.Factura}}</span>
+                            </p>
+                            <p>
+                                Guia:
+                                <span class="uk-badge uk-badge-outline uk-text-upper uk-margin-small-left">{{Header.guia}}</span>
+                            </p>
+                        </div>
+                        <h2 class="heading_c uk-margin-small-bottom">Observaciones:</h2>
+                        
+                        <textarea cols="30" rows="4" class="md-input" placeholder="Comentario..." md-input></textarea>
+                        <a href="#" class="md-btn uk-margin-top">Agregar comentari</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

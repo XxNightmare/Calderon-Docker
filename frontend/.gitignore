@@ -1,0 +1,16 @@
+# Logs de Apache
+*.log
+error.log
+access.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (si se usa live-server)
+node_modules/
+npm-debug.log*
+
+# IDEs
+.vscode/
+.idea/

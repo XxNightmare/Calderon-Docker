@@ -1,0 +1,187 @@
+    <!-- main sidebar -->
+    <style>
+        select {
+
+  /* styling */
+  background-color: white;
+  
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+color: #212121;
+padding: 5px 5px;
+display: block;
+overflow: hidden;
+position: relative
+  
+}
+.tmin {
+   border:none;
+  border-bottom: thin solid gray;
+  border-radius: 4px;
+  display: inline-block;
+  font: normal;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+  width: 100%;
+  margin-bottom:  20px;
+}
+select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+}
+         /*the container must be positioned relative:*/
+select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+}
+    </style>
+    <aside id="sidebar_main" sidebar-primary custom-scrollbar ng-class="{ 'accordion_mode': menuAccordionMode }" >
+        <div class="sidebar_main_header" ng-if="!fullHeaderActive">
+            <div class="sidebar_logo" style="text-align: center;">
+                <a ui-sref="restricted.dashboard" style="margin:0px; padding: 5px" >
+                    <img  ng-src="assets/img/logo_main.png" alt="" />
+                </a>
+                <a ui-sref="restricted.dashboard" class="sSidebar_show sidebar_logo_small">
+                    <img class="logo_regular" src="assets/img/logo_bg_blak.png" alt="" add-image-prop/>
+                    <img class="logo_light" src="assets/img/logo_bg_blak.png" alt="" add-image-prop/>
+                </a>
+            </div>
+          <!--  <div class="sidebar_actions">
+                <selectize id="lang_switcher" name="lang_switcher" config='langSwitcherConfig' options='langSwitcherOptions' ng-model="langSwitcherModel"></selectize>
+            </div> -->
+        </div>
+        <div class="menu_section">
+            <ul class="uk-tab" data-uk-tab="{connect:'#tabs_anim2', animation:'slide-horizontal'}">
+                                <li class="uk-active"><a href="#">Rápida</a></li>
+                                <li><a href="#">Avanzada</a></li>
+                            </ul>
+             <form ng-submit="busquedaAvanzadaEnter($event, lDatos)">
+                            <ul id="tabs_anim2" class="uk-switcher uk-margin">
+                                <li >
+                                    <div class="uk-width-1-1" style="margin-top:20px">
+                                        <div class="uk-input-group">
+                            <label>Codigo o Descripcion</label>
+                            <input id="busquedaAbierta" type="text" class="md-input" ng-model="filtro.abierta"  md-input />
+                            <span class="uk-input-group-addon">
+                                <a ng-click="limpiaBusqueda()"><i class="material-icons">&#xe14c;</i></a>
+                            </span>
+                        </div>
+            </div>  
+
+            <div class="uk-width-1-1">
+                        <select id="familia" class="minimal tmin"   ng-model="filtro.familia" ng-change="getMenus($event, 2)">
+                                <option value="00"  selected >Seleccione una Familia... </option>
+                            <option  ng-repeat="f in dataFamilia"  value = "{{f.value}}">{{f.title}}</option>
+                           </select>
+            </div>
+
+            <div class="uk-width-1-1">
+                       <select id="marca" class="minimal tmin"  ng-model="filtro.marca"  ng-change="getMenus($event, 3)">
+                                <option value="00"  selected >Seleccione una Marca... </option>
+                                <option  ng-repeat="m in dataMarca track by $index" value = "{{m.value}}">{{m.title}}</option>
+                       </select>
+            </div>
+            <div class="uk-width-1-1">
+                        <select id="linea" class="minimal tmin"  placeHolder="Familia" ng-model="filtro.idLinea" >
+                                <option value="00"  selected >Seleccione una Linea... </option>
+                                <option  ng-repeat="l in dataLinea track by $index" value = "{{l.value}}">{{l.title}}</option>
+                           </select>
+            </div>                                    
+            <div class="uk-width-1-1" ng-if="filtro.abierta || filtro.familia || filtro.marca   ">
+                <button ng-click="busquedaAvanzada(1, 12)" class="md-btn md-btn-primary md-btn-block md-btn-wave-light waves-effect waves-button waves-light"  >BUSCAR</button>
+            
+            </div>
+                                    
+                                  
+                                    
+                                    
+                                </li>
+                                <li >
+                         <div class="uk-width-1-1">            
+                           <select id="familia" class="minimal tmin"   ng-model="filtro.Armadora" ng-change="getModelSeries2($event, filtro.Armadora)">
+                                <option value=""  selected >Seleccione una Armadora... </option>
+                            <option  ng-repeat="f in dataManufacturers track by $index"  value = "{{f.Armadora}}">{{f.Armadora}}</option>
+                           </select>  
+                         </div>            
+                         <div class="uk-width-1-1">
+                       <select id="marca" class="minimal tmin"  ng-model="filtro.ModelSeries"  ng-change="getVehicleIdsByCriteria($event, filtro)">
+                                <option value=""  selected="selected" >Seleccione un Modelo... </option>
+                                <option  ng-repeat="m in dataModelSeries track by $index" value = "{{m.Modelo}}">{{m.Modelo}}</option>
+                       </select>
+            </div>           
+                                     <div class="uk-width-1-1">
+                       <select id="marca" class="minimal tmin"  ng-model="filtro.ModelsId"  ng-change="getYears($event, filtro)">
+                                <option value="TODOS"  selected >Seleccione un Motor... </option>
+                                <option  ng-repeat="v in dataVehicleIds track by $index" value = "{{v.Motor}}">Motor: {{v.Motor}} </option>
+                       </select>
+            </div>   
+                                     <div class="uk-width-1-1">
+                       <select id="marca" class="minimal tmin"  ng-model="filtro.Year"  ng-change="getProductos($event, filtro)">
+                                <option value="TODOS"  selected >Seleccione un Año... </option>
+                                <option  ng-repeat="v in dataYears track by $index" value = "{{v.Year}}">Año {{v.Year}} </option>
+                       </select>
+            </div>
+                              
+                                <div class="uk-width-1-1" ng-if="filtro.Armadora || filtro.ModelSeries || filtro.ModelsId   ">
+                <button ng-click="busquedaAplicaciones(1, 12)" class="md-btn md-btn-primary md-btn-block md-btn-wave-light waves-effect waves-button waves-light"  >BUSCAR</button>
+            
+            </div>
+                                </li>                                
+                                                            
+                            </ul></form>
+                
+                  <div ng-if="Favoritos > 0 && CustId" class="uk-width-1-1" >
+                <button ng-click="getFavorites(1)" class="md-btn md-btn-warning md-btn-block md-btn-wave-light waves-effect waves-button waves-light"  >FAVORITOS</button>
+            </div>  
+                
+                
+                <div style="margin: 20px">
+                        <img src="assets/img/MEM.png" width="200">
+                        </div>
+                
+            
+        </div>
+    </aside>
+    <!--
+    <script type="text/ng-template" id="submenuTree">
+        <a ng-if="item.link" ui-sref="{{item.link}}"><span class="submenu-icon" ng-if="item.icon"><i class="material-icons md-color-red-600" ng-bind-html="item.icon"></i></span>{{item.title}}</a>
+        <a ng-if="!item.link" href="#" ng-click="submenuToggle($event)">{{item.title}}</a>
+        <ul ng-if="item.submenu">
+            <li ng-repeat="item in item.submenu" ng-include="'submenuTree'" ng-class="{ act_item: $state.includes(item.link), 'submenu_trigger': (item.submenu.length > 0) && !miniSidebarActive, 'sidebar_submenu': (item.submenu.length > 0) && miniSidebarActive }">
+                <a ng-if="item.link" ui-sref="{{item.link}}">{{item.title}}</a>
+                <a ng-if="!item.link" href="#" ng-click="submenuToggle($event)">{{item.title}}</a>
+            </li>
+        </ul>
+    </script>
+-->

@@ -1,0 +1,199 @@
+<style>
+    .cuatro{ width: 25%; float: left}
+    .etiquetas{ width: 50px;}
+    .form-control{ padding: 5px;}
+    </style>
+<div class="md-card md-card-single main-print" id="invoice" single-card ng-init='getCotizaciones()'>
+    <div class="md-card-toolbar hidden-print " >
+        <div class="md-card-toolbar-actions "  >
+            <i class="md-icon material-icons   uk-hidden-small" data-uk-tooltip="{pos:'bottom'}" title="Guardar Cotizacion" data-uk-modal="{target:'#Guardar_Cotizacion'}" ng-click="getAtencion()" id="invoice_submit_history" >&#xe161;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small " data-uk-tooltip="{pos:'bottom'}" title="Imprimir Cotizacion"  print-page print-message="Se imprimirá esta cotización?">&#xE8ad;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small " data-uk-tooltip="{pos:'bottom'}" title="Crear Pedido"   data-uk-modal="{target:'#aPedido'}" ng-click="getDirecciones()" >&#xe227;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small "  data-uk-tooltip="{pos:'bottom'}" title="Enviar Cotizacion por e-mail en PDF" data-uk-modal="{target:'#aCorreo'}" ng-click="sendCotizacion()"  print-message="Enviar esta cotizacion al correo registrado del cliente?">&#xe158;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small "  data-uk-tooltip="{pos:'bottom'}" title="Descargar Cotizacion PDF" ng-click="descargaCotizacion(dCotizacion)"  > &#xe2c4 </i>
+
+            <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right'}">
+                <i class="md-icon material-icons">&#xE5D4;</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav  " >
+                        <li ><a data-uk-modal="{target:'#Guardar_Cotizacion'}" ng-click="getAtencion()" id="invoice_submit_history"><i class="md-icon material-icons"  >&#xe161;</i>Guardar</a></li>
+                        <li ng-if="cotizacion.status==1"><a print-page print-message="Se imprimirá esta cotización?"><i class="md-icon material-icons" >&#xE8ad;</i>Imprimir</a></li>
+                        <li ng-if="cotizacion.status==1"> <a data-uk-modal="{target:'#aPedido'}" ng-click="getDirecciones()"> <i class="md-icon material-icons"   >&#xe227;</i>Pedir</a></li>
+                        <li ng-if="cotizacion.status==1"> <a data-uk-modal="{target:'#aCorreo'}" ng-click="sendCotizacion()"> <i class="md-icon material-icons"  >&#xe158;</i>Enviar</a></li>
+                        <li ng-if="cotizacion.status==1"> <a  ng-click="descargaCotizacion(dCotizacion)"> <i class="md-icon material-icons"  >  &#xe2c4  </i>Descargar</a></li>
+                        <li > <a  ng-click="nuevaCotizacion()"> Nueva </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:12px">
+            <a ng-if="dSession.Perfil > 1"  ng-click="checkSession();backToClientList()"> Clientes </a> > <a ui-sref="restricted.pages.inicio" > <span class="uk-hidden-small"> {{dSession.nombreCliente}} </span> <span style="font-weight: bold">{{dSession.custid}}</span> </a> > <a ui-sref="restricted.pages.invoices.list">Cotizaciones</a> >
+     No. {{dCotizacion.CotizacionId}}
+        </div>
+    </div>
+    <div class="md-card-content invoice_content print_bg" ng-class="{ 'invoice_footer_active': dCotizacion.footer }">
+        <div class="invoice_header uk-hidden-small "  style="border-bottom: black 4px double">
+            <div class="uk-grid uk-grid-collapse" data-uk-grid-margin="">
+            <div class="uk-width-medium-1-3 uk-row-first  ">
+                        <img src="images/img/logoCotizacion.png" alt=""  style="float:left; height: 60px" />                    
+            </div>
+            <div class="uk-width-medium-1-3">
+                    <div class="md-card-content">
+                        <div class="uk-float-left" style="width: 220px; font-size: 11px; text-align: left; margin-top:-10px">
+                                    Norte 74 No. 6103 Col. Gertrudis Sanchez
+                                    <br/>
+                                    Del. Gustavo A. Madero<br/>
+                                    Mexico, CDMX, CP 07830<br/>
+                                    Tel: (55) 57718400
+                                    </div>                    
+                    </div>
+            </div>
+            <div class="uk-width-medium-1-3 " >
+                    <div class="md-card-content">
+                        <div class="uk-margin-medium-bottom" style="font-size: 11px; text-align: right">
+                            <span class="uk-text-muted uk-text-small uk-text-italic" >
+                                Cliente: {{dCotizacion.CustId}}</span>
+                                <address>
+                                    <p><strong>{{dCotizacion.RazonSocial}}</strong></p>
+                                    <p>{{dCotizacion.Direccion}}</p>
+                                    <p>{{dCotizacion.Ciudad}}, {{dCotizacion.CodigoPostal}}</p>
+                                </address>
+                        </div>                    </div>
+            </div>
+        </div>
+            
+            
+            
+            
+            
+            
+            
+         <!--  <img class="uk-float-right" src="assets/img/others/html5-css-javascript-logos.png" alt="" height="80" width="205"/> 
+        -->
+        </div>
+        <div class="uk-margin-medium-bottom uk-hidden-small" style="text-align:right" >
+            <span class="uk-text-muted uk-text-small uk-text-italic">Plazo:</span> {{ invoice_dueDate }}
+            <span class="uk-text-muted uk-text-small uk-text-italic">Fecha:</span> {{dCotizacion.date}}
+
+        </div>
+        <div class="uk-grid" data-uk-grid-margin>
+            
+            
+        </div>
+        <div class="uk-grid uk-margin-large-bottom">
+            <div class="uk-width-1-1">
+                <table class="uk-table uk-hidden-small " style="font-size:10px">
+                    <thead>
+                        <tr class="uk-text-upper">
+                            <th style="font-size:10px">No.</th>
+                            <th style="font-size:10px">Alm</th>
+                            <th style="font-size:10px">Img</th>
+                            <th style="font-size:10px">Codigo</th>
+                            <th style="font-size:10px">Descripcion</th>
+                            <th style="font-size:10px; width: 50px">Cantidad</th>
+                            <th class="uk-text-center" style="font-size:10px">PU</th>
+                            <th class="uk-text-center" style="font-size:10px">SubTotal</th>
+                            <th class="uk-text-center" style="font-size:10px">Accion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="uk-table-middle" ng-repeat="service in dDetalle" on-last-repeat>
+                             <td >
+                                <span class="uk-text-small" style="font-size:10px">{{ $index + 1 }}</span><br/>
+                            </td>
+                            <td >
+                                <span class="uk-text-small" style="font-size:10px">{{ service.SiteId }}</span><br/>
+                            </td><!-- class="uk-hidden-small" -->                  
+                            <td style="font-size:11px; text-align: center">
+                                    <img  src="simages.php?i={{service.imagen}}" alt="{{service.invtid}}"  style=" max-width: 120px ; max-height: 80px; margin-left:auto; margin-right: auto; float: left " class="productoImagen"  >
+                                
+                            </td>
+                            <td style="font-size:11px">
+                                <span class="uk-text-small" style="font-size:10px" >
+                                    <a data-uk-modal="{target:'#modal_overflow'}" href="javascript:void(0)" ng-click="zoom(service)"  >
+                                    {{ service.Producto }}</a></span><br/>
+                            </td><!-- class="uk-hidden-small" -->
+                            <td  >
+                                <span class="uk-text-muted uk-text-small" style="font-size:10px">{{ service.Descripcion | limitTo: 36 }}</span>
+                            </td>
+                            <td style="font-size:10px; width: 50px">
+                                <input class="md-input uk-text-center" ng-model="service.Cantidad">
+                            </td>
+                            <td class="uk-text-right" style="font-size:10px">
+                                {{ service.PUnitario | currency : "$" : 2 }}
+                            </td>
+                            <td class="uk-text-right" style="font-size:10px" >
+                                {{ service.SubTotal = service.PUnitario * service.Cantidad | currency : "$" : 2}}
+                            </td>                            
+                            <td class="uk-text-right" style="font-size:10px">
+                                <i ng-click='ActualizarItem(service)' class="md-icon material-icons  " ng-class="{'md-color-blue-grey-900':(service.PUnitario * service.Cantidad) == service.verSubtotal,'md-color-red-600':service.SubTotal != service.verSubtotal }">&#xe877;</i>
+                               <i ng-click='DeleteItem(service)' class="md-icon material-icons">&#xe872;</i>
+                            </td>
+                            
+                            
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="uk-table uk-table-striped hidden-print uk-hidden-large"  >
+                               
+                                <ul class="md-list">
+                                    
+                                    <!--ng-repeat="ca in listaProductos | orderBy:orderByField:reverseSort" -->
+                                    
+                                    <li ng-repeat="lc in dDetalle |  orderBy:orderByField:reverseSort ">
+                                    
+                                    <div class="md-list-content" style=" width: 100%; padding: 4px">
+                                        
+                                        <span class="md-list-content ">
+                                            <span class="uk-text-small  uk-hidden-small"    style="width:20%; float: left;  padding: 5px; text-align: left">
+                                                 {{lc.SiteId}}
+                                            </span>  
+                                            
+                                            <span class="uk-text-small  "    style="width:20%; float: left;  padding: 5px; text-align: left">
+                                                <a href="" ng-click="editItem(lc)" >  {{lc.Producto}}</a>
+                                            </span>
+                                            <span  class="uk-text-small  " style=" float: left; width:25%; padding: 5px; text-align: right">
+                                                 {{lc.Cantidad | number : 2 }}</span>
+                                            <span class="uk-text-small  " style=" width:25%;  float: left ; text-align: right; padding: 5px;   " >  
+                                                {{lc.PUnitario | number: 2 }}</span>
+                                            <span class="uk-text-small  " style=" width:30%; float: left ; padding: 5px; text-align: right"  > 
+                                                {{lc.SubTotal | number : 2}}
+                                            </span>
+                                        </span>
+                                        <span class="uk-text-small uk-text-muted" style=" width:100%;  float: left ; padding: 5px; text-align: left">{{lc.Descripcion}}</span>
+                                    </div>
+                                </li>
+                                </ul>  
+                        </div>
+                <div class="uk-width-small-2-5">
+                <span class="uk-text-muted uk-text-small uk-text-italic">Sub Total:</span>
+                <p class="heading_b uk-text-success">{{ dTotal.Total | currency : "$" : 2 }}</p>
+                <p class="uk-text-small uk-text-muted uk-margin-top-remove">IVA: {{ dTotal.Total * 0.16 | currency : "$" : 2 }}</p>
+                <span class="uk-text-muted uk-text-small uk-text-italic">Total:</span>
+
+                <p class="uk-text-small uk-text-muted uk-margin-top-remove">{{ dTotal.Total * 1.16 | currency : "$" : 2 }}</p>
+            </div>
+            </div>
+        </div>
+        
+        <div class="invoice_footer" ng-if="dCotizacion.footer">
+          <span>&middot;</span> Precios Sujetos a cambio sin previo aviso  
+          <span>&middot;</span>   Material sujeto a disponibilidad<span>&middot;</span>Vigencia: 30 días{{dCotizacion.vigencia}}
+        </div>
+    </div>
+</div>
+    <div ng-include="'app/components/pages/modals.html'"></div>
+    <div id="modal_overflow" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Codigo: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{zoomIn.codigo}}</strong></h2>
+                                        <hr>
+                                        <img  src="imagenes.php?i={{zoomIn.image}}&tipo=2" alt="" style="width: 300px; margin-left:auto; margin-right: auto" />
+                                    <hr>
+                                    <p  style="color: #666666; font-style: italic; font-size: 12px ">{{zoomIn.descripcion}}</p>
+                                </div>
+                            </div>
+                        </div>

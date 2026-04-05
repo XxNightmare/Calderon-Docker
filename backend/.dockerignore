@@ -1,0 +1,58 @@
+# =============================================================================
+# .dockerignore — calderon-laravel
+# Excluye archivos innecesarios del contexto de build Docker
+# Mejora velocidad de build y reduce tamaño de imagen
+# =============================================================================
+
+# Control de versiones
+.git
+.gitignore
+.gitattributes
+
+# Entorno de desarrollo
+.env
+.env.*
+!.env.example
+
+# Docker (solo archivos de compose, NO la carpeta docker/ porque el build la necesita)
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# Dependencias Node (no necesarias en el contenedor PHP)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build assets (se generan dentro del contenedor o se copian pre-compilados)
+public/hot
+public/build/
+
+# Tests
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Herramientas de desarrollo
+.phpunit.cache/
+.pint.cache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs y caché (se generan en runtime dentro del contenedor)
+storage/logs/*.log
+bootstrap/cache/*.php
+
+# Documentación
+*.md
+README*
+CHANGELOG*
+CONTRIBUTING*
+LICENSE*

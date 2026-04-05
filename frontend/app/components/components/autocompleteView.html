@@ -1,0 +1,46 @@
+<div id="page_content">
+    <div id="page_content_inner">
+
+        <h3 class="heading_b uk-margin-bottom">Autocomplete</h3>
+
+        <div class="uk-grid" data-uk-grid-margin>
+            <div class="uk-width-1-2">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <h3 class="heading_a uk-margin-bottom">Default</h3>
+                        <div class="uk-autocomplete uk-form uk-position-relative" data-uk-autocomplete="{source:'data/search_data.json'}">
+                            <input type="text" class="md-input" placeholder="Min 3 char" >
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-1-2">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <h3 class="heading_a uk-margin-bottom">Custom template</h3>
+                            <md-input-container>
+        <label>Vegetables</label>
+        <md-select ng-change="alerta()" ng-model="selectedVegetables"
+                   md-on-close="clearSearchTerm()"
+                   data-md-container-class="selectdemoSelectHeader"
+                   multiple>
+          <md-select-header class="demo-select-header">
+            <input ng-model="searchTerm"
+                   type="search"
+                   placeholder="Search for a vegetable.."
+                   class="demo-header-searchbox md-text">
+          </md-select-header>
+          <md-optgroup label="vegetables">
+            <md-option ng-value="vegetable" ng-repeat="vegetable in vegetables |
+                        filter:searchTerm" >{{vegetable}}</md-option>
+          </md-optgroup>
+        </md-select>
+      </md-input-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

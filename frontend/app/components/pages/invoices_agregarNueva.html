@@ -1,0 +1,223 @@
+<div class="md-card md-card-single main-print" id="invoice" single-card ng-init='checkSession();getCotizaciones()'>
+    <div class="md-card-toolbar hidden-print " >
+        <div class="md-card-toolbar-actions "  >
+            <i ng-if="dCotizacion.CotizacionId" class="md-icon material-icons  uk-hidden-small" data-uk-modal="{target:'#Guardar_Cotizacion'}" ng-click="getAtencion()" id="invoice_submit_history" >&#xe161;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small " print-page print-message="Se imprimirá esta cotización?">&#xE8ad;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small "  data-uk-modal="{target:'#aPedido'}" ng-click="getDirecciones()" >&#xe227;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small " data-uk-modal="{target:'#aCorreo'}" ng-click="sendCotizacion()"  print-message="Enviar esta cotizacion al correo registrado del cliente?">&#xe158;</i>
+            <i ng-if="cotizacion.status==1" class="md-icon material-icons uk-hidden-small " ng-click="descargaCotizacion(dCotizacion)"  > &#xe2c4 </i>
+
+            <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right'}">
+                <i class="md-icon material-icons">&#xE5D4;</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav  " >
+                        <li ng-if="dCotizacion.CotizacionId" ><a data-uk-modal="{target:'#Guardar_Cotizacion'}" ng-click="getAtencion()" id="invoice_submit_history"><i class="md-icon material-icons"  >&#xe161;</i>Guardar</a></li>
+                        <li ng-if="cotizacion.status==1"><a print-page print-message="Se imprimirá esta cotización?"><i class="md-icon material-icons" >&#xE8ad;</i>Imprimir</a></li>
+                        <li ng-if="cotizacion.status==1"> <a data-uk-modal="{target:'#aPedido'}" ng-click="getDirecciones()"> <i class="md-icon material-icons"   >&#xe227;</i>Pedir</a></li>
+                        <li ng-if="cotizacion.status==1"> <a data-uk-modal="{target:'#aCorreo'}" ng-click="sendCotizacion()"> <i class="md-icon material-icons"  >&#xe158;</i>Enviar</a></li>
+                        <li ng-if="cotizacion.status==1"> <a  ng-click="descargaCotizacion(dCotizacion)"> <i class="md-icon material-icons"  >  &#xe2c4  </i>Descargar</a></li>
+                        <li > <a  ng-click="nuevaCotizacion()"> Nueva </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:12px">
+            <a ng-if="dSession.Perfil > 1"  ui-sref="restricted.pages.contact_list"> Clientes </a> > <a ui-sref="restricted.pages.inicio"> {{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > <a ui-sref="restricted.pages.invoices.list">Cotizaciones</a> >
+     No. {{dCotizacion.CotizacionId}}
+        </div>
+    </div>
+        <div class="md-card-content large-padding">
+            
+            <style>
+                input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+.selectize-control.single .selectize-input .item{font-size: 10px}
+            </style>    
+            <div class="uk-grid" data-uk-grid-margin >
+                <div class="uk-width-1-1">
+                    <div id="form_invoice_services">
+                        
+                        <div class="uk-grid" data-uk-grid-margin >
+                            <div class="uk-width-medium-12-12">
+                                <div class="uk-grid uk-grid-small" style="background-color: #e4e4e4; padding-top: 10px; padding-bottom:  10px  " data-uk-grid-margin>
+                                    
+                                    
+                                    <div class=" uk-width-medium-2-12 uk-autocomplete uk-form uk-position-relative autocomplete_template" data-uk-autocomplete="{source:'../libs/server.php?action=autocompletarCodigos&gate=1'}">
+                                                    <label for="codigo">Código</label>
+                                                    <input type="text" style="font-size: 10px;   text-align: center" class="md-input "  id="codigo" md-input ng-model="nproducto.invtid"   ng-keypress="selectProducto($event, nproducto); getMenuSite($event, nproducto);"  ng-blur="selectProductoBlur(nproducto); getMenuSiteBlur(nproducto);"   />
+                                                <script type="text/autocomplete">
+                                                <ul class="uk-nav uk-nav-autocomplete uk-autocomplete-results"  id="autocomplete_template_results" style="width:270px">
+                                        {{~items}}
+                                        <li data-value="{{ $item.codigo }}">
+                                            <a class="item" ng-click="selectProducto($item.codigo)" >
+                                                {{ $item.codigo }}<br/>
+                                              <span style="font-size:10px;color: #595959;  ">  {{$item.descripcion }} </span> 
+                                            </a>
+                                        </li>
+                                        {{/items}}
+                                                </ul> 
+                                            </script>
+                                    </div>
+                                    <div class="uk-width-medium-2-12">
+                                        <select ng-if="dSession.Perfil > 1" id="siteid" ng-model="nproducto.siteid" style="font-size: 10px; margin-top: 4px " class="md-input" ng-change="setCantidad($event, 'precioUnitario')">
+                                            <option value="" disabled selected hidden>Select...</option>
+                                            <option ng-repeat="a in Almacenes" ng-value="a.value">{{a.title}}</option>
+                                        </select>
+                                        <input ng-if="dSession.Perfil == 1" type="hidden" ng-model="nproducto.siteid='06'">
+                                    </div>
+                                    <div class="uk-width-medium-2-12">
+                                        <label for="inv_service_{{invoice_service_id}}_rate">P.U.</label>
+                                        <input   type="number" step="0.01" style="font-size: 11px; text-align: center" class="md-input" id="precioUnitario" md-input ng-model="nproducto.precioUnitario" ng-keypress="checkPrecio($event, nproducto);  "    />
+                                    </div>
+                                    <div class="uk-width-medium-1-12">
+                                        <label for="inv_service_hours_{{service.id}}">Cantidad</label>
+                                        <input type="text" style="font-size: 12px; text-align: center" class="md-input " id="cantidad" md-input ng-model="nproducto.cantidad" ng-keypress="cacularTotal($event, nproducto, 2); setFocus($event, 'invoice_submit_add')" ng-focus="selectAllContent($event)" ng-mouseup="$event.preventDefault();"   />
+                                    </div>
+                                    
+                                    <div class="uk-width-medium-2-12">
+                                        <label for="inv_service_total_{{service.id}}">Subtotal</label>
+                                        <input type="text" style="font-size: 11px; text-align: center" ng-value="nproducto.cantidad * nproducto.precioUnitario" class="md-input" id="subtotal" md-input   readonly/>
+                                    </div>
+                                    <div class="uk-width-medium-3-12">
+                                                <div class="md-card-toolbar-actions">
+                                                    <button ng-if="nproducto.siteid && nproducto.precioUnitario>0 " class="md-icon material-icons" id="invoice_submit_add" style="color: #339900; text-align: center" ng-click="enviarCotiza(nproducto)"> &#xE5CA;</button>
+                                                    <button data-uk-modal="{target:'#modal_overflow'}" id="invoice_submit_history"  ng-click="historialGet(nproducto.invtid)" class="md-icon material-icons"  style="color: #006699; text-align: center ">&#xE889;</button>
+                                                    <button  class="md-icon material-icons"  id="invoice_submit_clear" style="color:  #cc0000; text-align: center " ng-click="clearForm();"><i>&#xE14C;</button>
+                                                </div>
+                                   
+                                        </div>
+                                <div class="uk-width-1-1 ">
+                                    <span style="font-size:11px; ">{{nproducto.descripcion}}</span>
+                                    </div>
+                                </div>
+                             <table class="uk-table uk-hidden-small " style="font-size:10px">
+                    <thead>
+                        <tr class="uk-text-upper">
+                            <th style="font-size:10px">No.</th>
+                            <th style="font-size:10px">Alm</th>
+                            <th style="font-size:10px">Codigo</th>
+                            <th style="font-size:10px">Descripcion</th>
+                            <th style="font-size:10px; width: 50px">Cantidad</th>
+                            <th class="uk-text-center" style="font-size:10px">PU</th>
+                            <th class="uk-text-center" style="font-size:10px">SubTotal</th>
+                            <th class="uk-text-center" style="font-size:10px">Accion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="uk-table-middle" ng-repeat="ss in dDetalle">
+                            <td >
+                                <span class="uk-text-small" style="font-size:10px">{{ $index + 1 }}</span><br/>
+                            </td>
+                            <td >
+                                <span class="uk-text-small" style="font-size:10px">{{ ss.SiteId }}</span><br/>
+                            </td><!-- class="uk-hidden-small" -->                  <td style="font-size:11px">
+                                <span class="uk-text-small"style="font-size:10px">{{ ss.Producto }}</span><br/>
+                            </td><!-- class="uk-hidden-small" -->
+                            <td  >
+                                <span class="uk-text-muted uk-text-small" style="font-size:10px">{{ ss.Descripcion | limitTo: 36 }}</span>
+                            </td>
+                            <td style="font-size:10px; width: 50px">
+                                <input class="md-input uk-text-center" ng-model="ss.Cantidad">
+                            </td>
+                            <td class="uk-text-right" style="font-size:10px">
+                                {{ ss.PUnitario | currency : "$" : 2 }}
+                            </td>
+                            <td class="uk-text-right" style="font-size:10px" >
+                                {{ ss.SubTotal = ss.PUnitario * ss.Cantidad | currency : "$" : 2}}
+                            </td>                            
+                            <td class="uk-text-right" style="font-size:10px">
+                                <i ng-click='ActualizarItem(ss)' class="md-icon material-icons  " ng-class="{'md-color-blue-grey-900':(ss.PUnitario * ss.Cantidad) == ss.verSubtotal,'md-color-red-600':ss.SubTotal != ss.verSubtotal }">&#xe877;</i>
+                               <i ng-click='DeleteItem(ss)' class="md-icon material-icons">&#xe872;</i>
+                            </td>
+                            
+                            
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="uk-width-small-2-5">
+                <span class="uk-text-muted uk-text-small uk-text-italic">Total:</span>
+                <p class="heading_b uk-text-success">{{ dTotal.Total | currency : "$" : 2 }}</p>
+                <p class="uk-text-small uk-text-muted uk-margin-top-remove">IVA {{ dTotal.IVA | currency : "$" : 2  }}</p>
+                <p class="uk-text-small  uk-margin-top-remove">IVA {{ dTotal.totalIva | currency : "$" : 2  }}</p>
+            </div>   
+                            </div>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+</div>
+<div id="modal_overflow" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Codigo: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{ghistory.codigo}}</strong></h2>
+                                        <hr>
+                                    <table class="uk-table uk-table-striped">
+                                        <tr >
+                                            <th>ORDEN</th>
+                                            <th>FECHA</th>
+                                            <th>CANT</th>
+                                            <th ng-if="dSession.Perfil > 1">P.U.</th>
+                                        </tr>
+                                        <tr ng-repeat="dh in historyData" ng-if='dh.respuesta == 1 '>
+                                            <td>{{dh.ordnbr}}</td>
+                                            <td>{{dh.OrdDate}}</td>
+                                            <td>{{dh.QtyOrd}}</td>
+                                            <td ng-if="dSession.Perfil > 1">{{dh.SlsPrice | number : 2 }}</td>
+                                        </tr>
+                                        <tr ng-repeat="dh in historyData" ng-if='dh.respuesta == 2 '>
+                                            <td>{{dh.Mensaje}}</td>
+                                           
+                                        </tr>
+                                    </table>
+                              
+                        
+                                </div>
+                            </div>
+                        </div>
+
+
+<div id="modal_selectSiteId" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Codigo: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{zoomIn.codigo}}</strong></h2>
+                                        <hr>
+                                        <table class="uk-table uk-table-striped uk-text-nowrap">
+                            <thead>
+                            <tr>
+                                <th class="uk-width-2-10">Codigo</th>
+                                <th class="uk-width-5-10 uk-text-left">Descripcion</th>
+                                <th class="uk-width-2-10 uk-text-center">Disponibles</th>
+                              
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr  ng-repeat="d in Almacenes" ng-click="selectSiteid(d)">
+                                <td>{{d.invtid}}</td>
+                                <td>{{d.Descripcion}}</td>
+                                <td class="uk-text-left">{{d.Disponible}}</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                                </div>
+                            </div>
+                        </div>
+    <div ng-include="'app/components/pages/modals.html'"></div>

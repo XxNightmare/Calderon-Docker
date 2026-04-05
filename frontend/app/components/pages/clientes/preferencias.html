@@ -1,0 +1,63 @@
+<div id="page_content">
+    <div id="page_content_inner">
+    
+            <div class="md-card" >
+                <div class="md-card-toolbar">
+                    <div class="md-card-content" >
+                        
+            <a ui-sref="restricted.pages.contact_list"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > Preferencias
+                        
+                    </div>
+        
+    </div>
+            <div class="md-card-content">
+              <label>Porcentaje Preferencial</label>          
+              <span class="uk-text-italic uk-text-top">   % Sobre el precio minimo el cual será mostrado como precio Sugerido en la interface del cliente.</span>
+              <hr>
+        
+                <div class="uk-grid" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        <div class="uk-form-row">
+                            <div class="uk-grid">
+                                <div class="uk-width-medium-3-12 " style=" margin-bottom: 10px">
+                                    <label>Porcentaje Preferencial</label>
+                                    <input type="text" ng-model="pref.porcentaje" class="md-input uk-text-right" md-input />
+                                </div>
+                                <div class="uk-width-medium-3-12">
+                        <input type="checkbox" ui-switch ng-model="pref.mostrarpsugerido" color="#7cb342" id="switch_demo_success" />
+                        <label for="switch_demo_success" >Mostrar Sugerido?</label>
+
+                    </div>
+                                    
+                                <div class="uk-width-medium-2-10">
+                                   
+                                    <button ng-click="guardarPreferencias(pref, 1)" class="uk-button-primary uk-button uk-align-right">GUARDAR</button>
+                                </div>
+                                </div>
+                            
+                           
+                           
+                            
+                        </div>
+                        
+                   
+                        
+                        
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+        
+
+        
+
+        
+
+        
+        
+

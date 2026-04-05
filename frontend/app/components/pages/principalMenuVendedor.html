@@ -1,0 +1,240 @@
+<style>
+    @media only screen and (max-width: 600px) {
+        .menu-principal{width: 50%}
+}
+    .colores { background-color: transparent; }
+</style>
+<div id="page_content">
+    <div id="page_content_inner">
+
+
+        <div class="uk-grid uk-grid-small" data-uk-grid-margin data-uk-grid-match="{target:'.md-card'}">
+            
+            
+             <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ui-sref="restricted.dashboard" data-uk-tooltip title="Mis Estadísticas" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe8e5;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">ESTADISTICAS</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getClientes()" data-uk-tooltip title="Lista de Clientes" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe7ef;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">CLIENTES</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+             
+            
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores"  ng-click="getBackOrders()" ui-sref="restricted.pages.backOrders({invoiceId:0})"  data-uk-tooltip title="BACK ORDERS" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe419;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">BACORDERS</span>
+                                    </a>
+                    </div>
+                </div>
+            </div> 
+             <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores"  ng-click="getMonitorPedidos()" ui-sref="restricted.pages.monitorPedidos({invoiceId:0})"  data-uk-tooltip title="MONITOR DE PEDIDOS" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe30a;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">PEDIDOS</span>
+                                    </a>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getFacturas(x)"  ui-sref="restricted.pages.monitorFacturas"  data-uk-tooltip title="FACTURAS ULTIMOS 6 MESES" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe873;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">FACTURAS</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>  
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getFacturasRally(x)"  ui-sref="restricted.pages.rallyFacturas"  data-uk-tooltip title="FACTURAS PARA EL RALLY" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                            <img src="../../images/img/rally.png" width="120">
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">RALLY 2019</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getFacturasRally(x)"  ui-sref="restricted.pages.aclientesTickets"  data-uk-tooltip title="Aclaraciones en Proceso" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe3d0;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">ACLARACIONES </span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getGuias()"  ui-sref="restricted.pages.asignacionGuias"    data-uk-tooltip title="Solicitud de Guias" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="fa fa-address-card" style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" ></i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">GUIAS PARA DEVOLUCIONES</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getAcuerdos()"  ui-sref="restricted.pages.negociacionesEspeciales"    data-uk-tooltip title="Solicitud de Descuentos" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="fa fa-handshake-o " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" ></i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">NEGOCIACIONES ESPECIALES</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="regLocalizacion()"    data-uk-tooltip title="Registrar Mi Localizacion" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe55f;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">LOCALIZACION </span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ng-click="getPoliticas()"    data-uk-tooltip title="Comunicados, políticas, reglas" style="cursor:pointer" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <a class="md-list-content" style="  color: rgb(1, 100, 153)"  >
+                        
+                                        <i class="   material-icons " style="text-align: center; font-size: 70px ; color: rgb(1, 100, 153)" >&#xe91f;</i>
+                                    <br/>
+                                    <span class="uk-text-small" style="color: rgb(1, 100, 153); font-weight: bold">COMUNICADOS, POLÍTICAS, ETC....</span>
+                                    </a>
+                    </div>
+                </div>
+            </div>
+            
+            
+           <!--
+            <div class="uk-width-medium-1-3">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <ul class="md-list md-list-addon">
+                                <li>
+                                    <a class="md-list-addon-element" ui-sref="restricted.pages.invoices.list">
+                                        <i class="  md-list-addon-icon material-icons  md-36" style="text-align: center; font-size: 2em ; color: rgb(1, 100, 153)" >&#xE53E;</i>
+                                    </a>
+                                    <a class="md-list-content" style="  color: rgb(1, 100, 153)" ui-sref="restricted.pages.invoices.list" class="uk-margin-top" data-uk-tooltip title="Ofertas y Promociones">
+                                        <span class="md-list-heading">Ofertas y Promociones</span>
+                                        <span class="uk-text-small uk-text-muted">Notificaciones de Ofertas, Promociones, Campañas...</span>
+                                    </a>
+                                </li>
+                        </ul>
+
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="uk-width-medium-1-3">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <ul class="md-list md-list-addon">
+                                <li>
+                                    <a class="md-list-addon-element" ui-sref="restricted.pages.estore" data-uk-tooltip title="Mi tienda..">
+                                        <i class="  md-list-addon-icon material-icons  md-36" style="text-align: center; font-size: 2em ; color: rgb(1, 100, 153)" >&#xe8d1;</i>
+                                    </a>
+                                    <a class="md-list-content" style="  color: rgb(1, 100, 153)" ui-sref="restricted.pages.estore" class="uk-margin-top" data-uk-tooltip title="Mi tienda...">
+                                        <span class="md-list-heading">Mi Tienda</span>
+                                        <span class="uk-text-small uk-text-muted">Cotizaciones, Pedidos, Clientes.</span>
+                                    </a>
+                                </li>
+                        </ul> 
+                     
+                    </div>
+                </div>
+            </div>
+            
+            <div class="uk-width-medium-1-3">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <ul class="md-list md-list-addon">
+                                <li>
+                                    <a class="md-list-addon-element" ui-sref="restricted.pages.rastreoPedidos" data-uk-tooltip title="Rastreo de Pedidos">
+                                        <i class=" md-list-addon-icon material-icons  md-36" style="text-align: center; font-size: 2em ; color: rgb(1, 100, 153)" >&#xe558;</i>
+                                    </a>
+                                    <a class="md-list-content" style="  color: rgb(1, 100, 153)" ui-sref="restricted.pages.balance" class="uk-margin-top" data-uk-tooltip title="Rastreo de Pedidos">
+                                        <span class="md-list-heading">Rastreo de Pedidos</span>
+                                        <span class="uk-text-small uk-text-muted">Rastreo de pedidos, puede introducir, No de Cotizacion, No. de Pedido, Codigo de rastreo... Etc</span>
+                                    </a>
+                                </li>
+                        </ul>                        
+                        
+                        
+                        </div>
+                </div>
+            </div>
+           
+           
+            -->
+           </div>
+
+<div id="Confirmacion" class="uk-modal">
+        <div class="uk-width-medium-1-4" >
+                            
+                        </div>
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    
+                                    Su Ubicación ha sido Guardada con Éxito...  
+                            </div>
+                        </div>
+        
+
+
+        
+
+        
+
+
+        
+
+
+        
+
+</div>
+</div>

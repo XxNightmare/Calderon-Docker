@@ -1,0 +1,170 @@
+<div id="page_content" >
+    <div id="page_content_inner">
+
+        <div class="md-card uk-margin-medium-bottom">
+            <div class="md-card-content">
+<div class="uk-grid" data-uk-grid-margin=""> 
+    <div class="uk-width-medium-7-10 uk-row-first">
+                        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+                                  <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> > Agrupación de Tickets en Guias.
+        </h3>
+                    </div>
+                    
+                </div>
+                 <div ng-if="nGuias > 0">
+                 <span  ng-click="setGuia(tg)" ng-repeat="tg in listaGuias" class="md-btn md-btn-warning">{{tg.guia}} - {{tg.BillName}}</span>
+                 </div>
+                 <div ng-if="nGuias === 0">
+                     No hay Guias Asignadas a usted -- <button class="md-btn md-btn-facebook" ng-click="crearSolicitud()"  data-uk-modal="{target:'#modal_CargaImagenes'}">Iniciar Devolución</button>
+                 </div>
+                <hr>
+                    <div class="uk-grid uk-grid-divider" >
+               <div class="uk-width-large-1-3 uk-width-medium-1-3 uk-row-first">
+                   <div style="padding:10px; border: 1px #999999 solid; border-radius: 10px">
+                       Tickets para Enviar
+                                                                     <hr>
+                            <ul class="md-list md-list-addon " >
+                                <li ng-repeat="ca in listaTicketsNg | filter : cliente" style="cursor:pointer; margin-left: 74px;" >
+                                    <div class="md-list-addon-element" style="padding-top:20px; padding-left: 10px">
+                                        <div class="md-user-image md-list-addon-avatar" style="  width:27px; height:27px">
+                                         {{ca.cliente}} 
+                                        </div>
+                                     </div>
+                                    <div class="md-list-content">
+                                        <span class="md-list-heading">
+                                            <a  ng-click="putIdHeader(ca.idHeader, gDatos.idHeaderGuia)" >
+                                                                                         {{ca.factura}} 
+                                             <span ng-if="gDatos.guia &&  gDatos.status ==='O' " class="uk-badge uk-badge-info">{{ca.idHeader}} <i class="fa fa-arrow-right   "></i></span>
+                                            </a>
+                                            
+                                        </span>
+                                        <span class="uk-text-small uk-text-muted">{{ca.BillName}}</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+               </div>
+               <div class="uk-width-large-1-3 uk-width-medium-1-3" >
+                   <div style="padding:10px; border-radius: 10px"  ng-class="gDatos.status">
+                       <span ng-if="showMensaje==='SI'">SELECCIONE UNA GUIA</span>
+                            {{gDatos.guia}} - {{gDatos.BillName}}                                       
+                       <hr>
+                            <ul class="md-list md-list-addon">
+                                <li ng-repeat="cb in listaTicketsWg | filter : cliente"  style="cursor:pointer">
+                                    <div class="md-list-addon-element" style="padding-top:20px">
+                                        <div class="md-user-image md-list-addon-avatar" style="width:27px; height:27px">
+                                            <span style="padding:10px" ng-click="putIdHeader(cb.idHeader, gDatos.idHeaderGuia)"class="uk-badge uk-badge-warning"><i class="fa fa-arrow-left   "></i>{{cb.idHeader}}  </span>
+                                        </div>
+                                     </div>
+                                    <div class="md-list-content">
+                                        <span class="md-list-heading">
+                                            <a  class="md-list-content" >
+                                            {{cb.factura}}
+                                                <span class="uk-badge uk-badge-default">{{cb.cliente}}</span>
+                                            </a>                                        </span>
+                                        <span class="uk-text-small uk-text-muted">{{cb.BillName}}</span>
+                                    </div>
+                                </li>
+                            </ul>
+                                              <hr>
+                        <div class="row">
+                            <button  type="button" class="md-btn md-btn-danger md-btn-block" ng-click="cerrarCaja(gDatos.guia);">ENVIAR SOLICITUD</button>
+                       </div>
+                        </div>
+                    </div>
+            
+               <div class="uk-width-large-1-3 uk-width-medium-1-3" >
+                   <div style="padding:10px; border: 2px #999999 dotted; border-radius: 10px">
+                       <span >LISTA DE GUIAS ENVIADAS</span>
+                       <hr>
+                            <ul class="md-list  ">
+                                <li ng-repeat="ce in guiasEnviadas | filter : cliente"  style="cursor:pointer">
+                                    
+                                    <div class="md-list-content">
+                                        <div class="md-btn-group">
+                                            <span ng-click="setGuia(ce)" class="md-btn md-btn-small md-btn-facebook md-btn-wave waves-effect waves-button">
+                                               Editar  
+                                            </span>
+                                <a href="javascript:void(0)" ng-click="rastrearPaquete(ce)" class="md-btn md-btn-small md-btn-twitter md-btn-wave waves-effect waves-button">Rastrear</a>
+                            </div>
+                                    </div>
+                                </li>
+                            </ul>
+                                              <hr>
+                        </div>
+                    </div>
+                
+            </div>
+            
+        </div>
+    <div id="modal_ticketGuardado" class="uk-modal">
+        <div class="uk-modal-dialog">
+            <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+            <div  class="uk-overflow-container">  
+                    <h4 class="heading_b">Ticket No: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{res.TicketID}}</strong></h4>
+                        <hr>
+                        
+                        Su Aclaración se registró con Éxito: <br/>
+                        Se envia un correo electrónico, para soporte y seguimiento <br/>
+                        
+                                </div>
+        </div>
+    </div>
+
+    <div id="modal_CargaImagenes" class="uk-modal">
+        <div class="uk-modal-dialog">
+            <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+            <div  class="uk-overflow-container">  
+                    <h4 class="heading_b">Cargar Imagenes: <strong style="font-style:italic" class="md-color-deep-orange-A700"></strong></h4>
+                        <hr>
+                        
+                        
+                                </div>
+        </div>
+    </div>
+
+</div>
+</div>
+    <style>
+.boxItem { 
+  display: inline-block;
+  border: 3px solid black;
+  padding: 1em;  
+  margin-right: 25em;
+  position: relative;
+}
+.boxItem:before,
+.boxItem:after
+{
+  content:'';
+  width:25em;
+  border-bottom:4px solid;
+  position:absolute;
+  top:50%;
+
+}
+:before {
+  right:100%;
+}
+.boxItem:first-of-type:before,
+.boxItem:last-of-type:after {
+  display:none;
+}
+.boxContainer {
+  white-space:nowrap; 
+  text-align:center;
+}
+body {
+}
+.O{
+    border: 3px #999999 dotted
+}
+.N{
+    border: 3px red dotted
+}
+.B{
+    border: 3px #cccccc dotted
+}
+    .small{ font-size: 8px;}
+</style>

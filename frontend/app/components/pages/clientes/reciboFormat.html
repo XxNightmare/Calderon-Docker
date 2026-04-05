@@ -1,0 +1,102 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="language" content="en" />
+    <title>CONTROL DE ALMACENES</title>
+    
+    
+<style type="text/css">
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+        top: 0px;
+        font-size: 8px;
+        left:0px;
+        right:0px;
+}
+  table.recibo tr{ padding: 10px; }
+   table.recibo tr td{ padding: 10px; border-bottom:  1px #999999 solid };
+   td.etiquetas{ font-size: 6px}
+   
+
+.centered{ text-align:center; padding:5px}
+.theader{ border-bottom: 2px #000 solid}
+.tfotter{border-bottom: 2px #000 solid; border-top: 2px #000 solid}   
+
+   
+</style>
+    
+</head>
+    <body class="page" >
+
+        <table class="recibo" style="width:100%" cellspacing="0" >
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <col width="50">
+    <tr>
+        <td colspan="3"> <img src="https://digital.calderon.com.mx/assets/img/logo_main@2x.png" width="300" > </td>
+        <td colspan="6" style="text-align: center; width: 400px;">RECIBO DE MERCANCÍA DEVOLUCION / GARANTIA</td>
+        <td style="text-align: center"> FOLIO:</td>
+        <td style="text-align: right">{{dc.id}}</td>
+    </tr>
+    
+    <tr>
+        <td colspan='1'><span class="etiquetas">No. Cliente</span><br/>{{dc.custid}}</td>
+        <td colspan="3"><e class="etiquetas">Razón Social</e><br/>{{dc.billName}}</td>
+        <td colspan="3"><e class="etiquetas">Vendedor</e><br/>{{dc.slsperid}}/{{dc.slsperName}}</td>
+        <td colspan='1'><e class="etiquetas">Guia</e><br/>{{dc.guia}}</td>
+        <td colspan='1'><e class="etiquetas">Factura</e><br/>{{dc.factura}}</td>
+        <td colspan='1'><e class="etiquetas">F.Factura</e><br/>{{dc.fecha}}</td>
+        <td colspan='1'><e class="etiquetas">F.Registro</e><br/>{{dc.registro}}</td>
+    </tr>
+    <tr>
+        <td colspan="11"style="text-align: center"> </td>
+       
+    </tr>  
+    <tr>
+        <td colspan="1">CÓDIGO</td>
+        <td colspan="4">DESCRIPCION</td>
+        <td colspan="1">CANTIDAD</td>
+        <td colspan="1">CODIGO RAZON</td>
+        <td colspan="2">DESCR CODIGO RAZON</td>
+        <td colspan="2">OBSERVACIONES</td>
+    </tr>
+    <tr>
+        <td colspan="1">{{dt.invtid}}</td>
+        <td colspan="4">{{dt.descr}}</td>
+        <td colspan="1">{{dt.cantidad}}</td>
+        <td colspan="1">{{dt.reasonCode}}</td>
+        <td colspan="2">{{dt.descrCR}}</td>
+        <td colspan="2"> {{dt.observaciones}}</td>
+    </tr>
+     <tr>
+         <td colspan="11" style=" height: 60px " > </td>
+    </tr>
+    <tr>
+        <td  colspan="3" style="text-align: center">VENDEDOR </td>
+        <td ></td>
+        <td  colspan="3" style="text-align: center">RECIBE</td>
+        <td  ></td>
+        <td  colspan="3" style="text-align: center">AUTORIZA </td>
+    </tr>
+     <tr>
+         <td colspan="8" style=" height: 60px " > </td>
+    </tr>
+    <tr>
+        <td colspan="3" style="text-align: center"> ____________________<BR /><span style="font-size:8px;">NOMBRE Y FIRMA</span></td>
+        <td colspan="1"></td>
+        <td colspan="3"  style=" text-align: center"> ____________________<BR /><span style="font-size:8px;">NOMBRE Y FIRMA</span></td>
+        <td colspan="1"></td>
+        <td colspan="3"  style="text-align: center"> ____________________<BR /><span style="font-size:8px;">NOMBRE Y FIRMA</span></td>
+    </tr>
+</table>

@@ -1,0 +1,163 @@
+    <!-- main sidebar -->
+    <style>
+        select {
+
+  /* styling */
+  background-color: white;
+  
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+color: #212121;
+padding: 5px 5px;
+display: block;
+overflow: hidden;
+position: relative
+  
+}
+.tmin {
+   border:none;
+  border-bottom: thin solid gray;
+  border-radius: 4px;
+  display: inline-block;
+  font: normal;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+  width: 100%;
+  margin-bottom:  20px;
+}
+select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+}
+         /*the container must be positioned relative:*/
+select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+}
+    </style>
+    <aside id="sidebar_main" sidebar-primary custom-scrollbar ng-class="{ 'accordion_mode': menuAccordionMode }">
+        <div class="sidebar_main_header" ng-if="!fullHeaderActive">
+            <div class="sidebar_logo" style="text-align: center">
+                <a ui-sref="restricted.dashboard" >
+                    <img  ng-src="assets/img/logo_main.png" alt="" style="height: 75px; margin-top: 5px" />
+                    <img class="logo_light" ng-src="assets/img/logo_main_white.png" alt="" add-image-prop />
+                </a>
+                <a ui-sref="restricted.dashboard" class="sSidebar_show sidebar_logo_small">
+                    <img class="logo_regular" src="assets/img/logo_main_small.png" alt="" add-image-prop/>
+                    <img class="logo_light" src="assets/img/logo_main_small_light.png" alt="" add-image-prop/>
+                </a>
+            </div>
+          <!--  <div class="sidebar_actions">
+                <selectize id="lang_switcher" name="lang_switcher" config='langSwitcherConfig' options='langSwitcherOptions' ng-model="langSwitcherModel"></selectize>
+            </div> -->
+        </div>
+        <div class="menu_section">
+            <ul class="uk-tab" data-uk-tab="{connect:'#tabs_anim2', animation:'slide-horizontal'}">
+                                <li class="uk-active"><a href="#">Rápida</a></li>
+                                <li><a href="#">Avanzada</a></li>
+                            </ul>
+                            <ul id="tabs_anim2" class="uk-switcher uk-margin">
+                                <li >
+                                    <div class="uk-width-1-1" style="margin-top:20px">
+                        <input type="text" class="tmin" ng-model="filtro.abierta" placeholder="codigo o descripcion">
+            </div>  
+
+            <div class="uk-width-1-1">
+                        <select id="familia" class="minimal tmin"   ng-model="filtro.familia" ng-change="getMenus($event, 2)">
+                                <option value="00"  selected >Familia... </option>
+                            <option  ng-repeat="f in dataFamilia"  value = "{{f.value}}">{{f.title}}</option>
+                           </select>
+            </div>
+
+            <div class="uk-width-1-1">
+                       <select id="marca" class="minimal tmin"  ng-model="filtro.marca"  ng-change="getMenus($event, 3)">
+                                <option value="00"  selected >Marca... </option>
+                                <option  ng-repeat="m in dataMarca" value = "{{m.value}}">{{m.title}}</option>
+                       </select>
+            </div>
+            <div class="uk-width-1-1">
+                        <select id="linea" class="minimal tmin"  placeHolder="Familia" ng-model="filtro.idLinea" >
+                                <option value="00"  selected >Linea... </option>
+                                <option  ng-repeat="l in dataLinea" value = "{{l.value}}">{{l.title}}</option>
+                           </select>
+            </div>                                    
+            <div class="uk-width-1-1" ng-if="filtro.abierta || filtro.familia || filtro.marca   ">
+                <button ng-click="busquedaAvanzada(1, '00')" class="md-btn md-btn-success md-btn-block md-btn-wave-light waves-effect waves-button waves-light"  >BUSCAR</button>
+            
+            </div>
+            <div ng-if="Favoritos > 0 && CustId" class="uk-width-1-1" >
+                <button ng-click="getFavorites(1)" class="md-btn md-btn-warning md-btn-block md-btn-wave-light waves-effect waves-button waves-light"  >FAVORITOS</button>
+            </div>                        
+                                    
+                                    
+                                </li>
+                                <li >
+                                </li>                                
+                                                            
+                            </ul>
+                
+                  
+                
+                <!--
+                <li ui-sref-active="current_section" ng-repeat="section in sections" ng-switch="section.link.length > 0" ng-class="{'submenu_trigger': (section.submenu.length > 0) && !miniSidebarActive, 'sidebar_submenu': (section.submenu.length > 0) && miniSidebarActive}" on-last-repeat>
+                    <a ng-switch-when="true" ui-sref="{{section.link}}" ng-class="{'menu_tooltip' : miniSidebarActive}">
+                        <span class="menu_icon"><i class="material-icons" ng-bind-html="section.icon"></i></span>
+                        <span class="menu_title">{{section.title}}</span>
+                    </a>
+                    <a ng-switch-when="false" href="#" ng-click="submenuToggle($event)">
+                        <span class="menu_icon"><i class="material-icons" ng-bind-html="section.icon"></i></span>
+                        <span class="menu_title">{{section.title}}</span>
+                    </a>
+                    <ul ng-if="section.submenu">
+                        <li ng-if="section.submenu_title" class="submenu-title">{{section.submenu_title}}</li>
+                        <li ng-repeat-start="item in section.submenu" ng-if="item.group && item.show"  class="menu_subtitle">{{item.group}}</li>
+                        <li ng-repeat-end ng-class="{ act_item: $state.includes(item.link), 'submenu_trigger': (item.submenu.length > 0) && !miniSidebarActive, 'sidebar_submenu': (item.submenu.length > 0) && miniSidebarActive }" ng-include="'submenuTree'"></li>
+                    </ul>
+                </li>
+                -->
+            
+        </div>
+    </aside>
+    <!--
+    <script type="text/ng-template" id="submenuTree">
+        <a ng-if="item.link" ui-sref="{{item.link}}"><span class="submenu-icon" ng-if="item.icon"><i class="material-icons md-color-red-600" ng-bind-html="item.icon"></i></span>{{item.title}}</a>
+        <a ng-if="!item.link" href="#" ng-click="submenuToggle($event)">{{item.title}}</a>
+        <ul ng-if="item.submenu">
+            <li ng-repeat="item in item.submenu" ng-include="'submenuTree'" ng-class="{ act_item: $state.includes(item.link), 'submenu_trigger': (item.submenu.length > 0) && !miniSidebarActive, 'sidebar_submenu': (item.submenu.length > 0) && miniSidebarActive }">
+                <a ng-if="item.link" ui-sref="{{item.link}}">{{item.title}}</a>
+                <a ng-if="!item.link" href="#" ng-click="submenuToggle($event)">{{item.title}}</a>
+            </li>
+        </ul>
+    </script>
+-->

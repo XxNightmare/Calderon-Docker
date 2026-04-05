@@ -1,0 +1,14 @@
+/**
+ * Calderon Autopartes — Configuración del Frontend
+ * ============================================================
+ * Este archivo es GENERADO AUTOMÁTICAMENTE por el entrypoint
+ * a partir de las variables de entorno del contenedor.
+ *
+ * NO editar directamente. Editar docker/nginx/config.js.template
+ * ============================================================
+ */
+window.CALDERON_CONFIG = {
+  API_BASE_URL:    '${API_BASE_URL}',
+  MOBILE_BASE_URL: '${MOBILE_BASE_URL}',
+  APP_VERSION:     '${APP_VERSION}',
+};

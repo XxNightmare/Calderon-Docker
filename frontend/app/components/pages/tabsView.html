@@ -1,0 +1,50 @@
+<div id="page_content">
+    <div id="page_content_inner">
+
+        <div class="md-card">
+
+                <div class="md-card-content">    
+
+
+                        <div class="md-card-content">
+                            <ul class="uk-tab" data-uk-tab="{connect:'#tabs_anim2', animation:'slide-horizontal'}">
+                                <li class="uk-active"><a href="#">Datos</a></li>
+                                <li><a href="#">Cuenta</a></li>
+                                <li><a href="#" ng-click="getFavorites()">Favoritos</a></li>
+                                <li><a href="#" >Historial</a></li>
+                                <li><a href="#" >Producto No encontrado</a></li>
+                                <li><a href="#">Cotizaciones</a></li>
+                                <li><a href="#">Catalogo</a></li>
+                            </ul>
+                            <ul id="tabs_anim2" class="uk-switcher uk-margin">
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/datosCliente.html'"> </div>
+                                </li>
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/estadodeCuenta.html'"> </div>
+                                </li>                                
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/productosFavoritos.html'"> </div>
+                                </li>                             
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/historialPedidos.html'"> </div>
+                                </li>                                
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/prductosSugeridos.html'"> </div>
+                                </li>                                  
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/prepedidos.html'"> </div>
+                                </li>                              
+                                <li >
+                                    <div ng-include="'app/components/pages/clientes/productos.html'"> </div>
+                                </li>                              
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+
+        </div>
+</div></div></div></div></div>

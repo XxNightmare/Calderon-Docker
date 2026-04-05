@@ -1,0 +1,248 @@
+<div id="page_content" ng-init="getAcuerdos()">
+    <div id="page_content_inner">
+<style>
+.boxItem { 
+  display: inline-block;
+  border: 3px solid black;
+  padding: 1em;  
+  margin-right: 25em;
+  position: relative;
+}
+.boxItem:before,
+.boxItem:after
+{
+  content:'';
+  width:25em;
+  border-bottom:4px solid;
+  position:absolute;
+  top:50%;
+
+}
+:before {
+  right:100%;
+}
+.boxItem:first-of-type:before,
+.boxItem:last-of-type:after {
+  display:none;
+}
+.boxContainer {
+  white-space:nowrap; 
+  text-align:center;
+}
+body {
+}
+
+</style>
+<style>
+    .small{ font-size: 8px;}
+</style>
+        <div class="md-card uk-margin-medium-bottom">
+            <div class="md-card-content" ng-if="!factura">
+<div class="uk-grid" data-uk-grid-margin=""> 
+    <div class="uk-width-medium-7-10 uk-row-first">
+                        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+                                  <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> > Negociaciones Especiales
+        </h3>
+                    </div>
+                    <div class="uk-width-large-3-10  uk-width-small-1-1">
+<div class="uk-input-group">
+                            <label>Buscar Código:</label>
+                            <input type="text" class="md-input" ng-model="code" ng-keypress="buscarCodigo($event, code)" md-input="">
+                            <span class="uk-input-group-addon">
+                                <span class="md-btn" ng-click="buscarCodigoClick(code)" ><i class="fa fa-search"></i></span></span>
+                          </div>
+                    </div>
+                </div>
+                    <div class="uk-width-medium-1-1">
+                                                
+                       Registrar sus solicitud <a class="uk-badge uk-badge-success"  data-uk-modal="{target:'#modal_overflow'}" ng-click="getComponentes(ca.invtid)" href="javascript:void(0)"><strong>+</strong></a>
+                    </div>
+               
+                <table class="uk-table uk-table-bordered uk-table-striped">
+                    <thead>
+                    <tr>
+                        <th>Factura</th>
+                        <th>Fecha Registro</th>
+                        <th>Ticket</th>
+                        <th>Cliente</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr ng-repeat="lf in listaTickets">
+                        <td>{{lf.factura}}</td>
+                        <td>{{lf.fcaptura}}</td>
+                        <td>
+                            <a data-uk-modal="{target:'#modal_overflow'}"  ng-click="mostrarDetalleTicket(lf)" style="cursor:pointer" >{{lf.idHeader}}<div></div></a>
+                            
+                            
+                        <td>{{lf.cliente}}</td>
+                        <td>
+                            <a ng-if="lf.valido=='SI'" class="md-btn md-btn-mini md-btn-flat-success md-btn-wave-light waves-effect waves-button waves-light" style="color: #000 " href="javascript:void(0)" ng-click="goReclamar(lf.factura)">{{lf.status}}</a></td>
+                    </tr></tbody>
+                </table>
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <div id="modal_overflow" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                  <h4 class="uk-modal-title" >Editando al Cliente: {{dAc.custid}}</h4>
+                  
+              
+                <div class="modal-body">
+                                        <table class="uk-table uk-table-no-border ">
+                        <tr>
+                            <td>
+                                
+                                <ui-select on-select="onSelected($item)" ng-model="ctrl.person.selected" theme="selectize" class="uk-width-1-1" title="Choose a person" uis-open-close="onOpenClose(isOpen)" altair-ui-select>
+                                    <ui-select-match placeholder="Busque un cliente..." >{{$select.selected.name}}</ui-select-match>
+                            <ui-select-choices repeat="item in people | filter: $select.search" >
+                                <div ng-bind-html="item.name | highlight: $select.search"></div>
+                                <small ng-bind-html="item.email | highlight: $select.search"></small>
+                            </ui-select-choices>
+                        </ui-select>
+                                
+                                
+                                <div class="md-input-wrapper"><label>Razon Social</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.razonsocial" ><span class="md-input-bar "></span></div>
+                                 
+                                 </td>
+                            <td>
+                               <div class="md-input-wrapper"><label>No. Cliente</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.cliente" ><span class="md-input-bar "></span></div>
+                              
+                                  
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                                <div class="md-input-wrapper"><label>Descuento PP</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.descuentopp" ng-disabled="dAc.diasdecredito>0">
+                                    <span class="md-input-bar "></span>
+                                </div>
+                              
+                                
+                                 </td>
+                            <td>
+                                
+ <input type="text" config="selectize_a_config" options="selectize_a_data.options" ng-model="dAc.diasdecredito" ng-disabled="dAc.descuentopp > 0" name="selectize_a" selectize />
+                                                          
+                                   
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                               <div class="md-input-wrapper"><label>M. Negociado</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.montonegociado" ><span class="md-input-bar "></span></div>
+                              
+                                
+                            </td>
+                            <td>
+                                
+                              <div class="md-input-wrapper"><label>Factura</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.factura"  ><span class="md-input-bar "></span></div>
+                                 
+                                
+                           </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                             <div class="md-input-wrapper"><label>Tipo</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.ocasion"  ><span class="md-input-bar "></span></div>
+                                     
+                                
+                                </td>
+                                <td>
+                         <div class="md-input-wrapper"><label>Marca</label>
+                                    <input type="text" class="md-input  md-input-processed" md-input="" ng-model="dAc.marca"  ><span class="md-input-bar "></span></div>
+                                        
+                              
+                                    
+                                </td>
+                        </tr>
+                         <tr>
+                            <td>
+                                
+                                <div class="uk-input-group">
+                                    <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
+                                    <label for="uk_dp_1">Empieza</label>
+                                    <input class="md-input" type="text" id="uk_dp_1" data-uk-datepicker="{format:'YYYY-MM-DD'}" md-input  ng-model="dAc.finicio" >
+                                </div>
+                                
+                                
+                             
+                                </td>
+                                <td>
+                        <div class="uk-input-group">
+                                    <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
+                                    <label for="uk_dp_1">Finaliza</label>
+                                    <input class="md-input" type="text" id="uk_dp_1" data-uk-datepicker="{format:'YYYY-MM-DD'}" md-input  ng-model="dAc.ffinal" >
+                                </div>
+                                </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                 
+                                
+                                <div class="md-input-wrapper md-input-filled"><label>Comentarios</label><textarea cols="30" rows="4" class="md-input ng-pristine ng-valid ng-isolate-scope ng-not-empty md-input-processed ng-touched" ng-model="dAc.comentariosacuerdo" md-input="" textarea-autosize="" style="overflow-x: hidden; overflow-wrap: break-word; height: 121px;"></textarea><span class="md-input-bar "></span></div>
+                                
+                                
+                                
+                            </td>
+                                
+                        </tr>
+                         <tr>
+                             <td colspan="2" style="text-align:right">
+                                 
+                               <button class="md-btn md-btn-default md-btn-wave-light waves-effect waves-button waves-light uk-modal-close" type="button" >CERRAR</button>
+                  <button class="md-btn md-btn-primary md-btn-wave-light waves-effect waves-button waves-light" type="button" ng-click="addAcuerdo(dAc)">GUARDAR</button>
+               
+                            </td>
+                                
+                        </tr>
+                    </table>
+                   
+                </div>
+                 
+                                    </div>
+              <!-- /.modal-content-->
+            </div>
+            <!-- /.modal-dialog-->
+          </div>      
+            
+            
+            
+            
+            
+            
+            
+            
+        </div>
+    
+
+</div>
+</div>
+    

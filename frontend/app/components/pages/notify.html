@@ -1,0 +1,77 @@
+<table style="width: 800px; margin-left: auto; margin-right: auto">
+  <col width="250">
+  <col width="80">
+  <col width="80">
+  <col width="80">
+  <col width="80">
+  <col width="80">
+  <col width="50">
+  <col width="50">
+  <col width="100">
+  <col width="100">
+    <tr>
+        <td style="width: 250px">logo</td>
+        <td colspan="4"></td>
+        <td> </td>
+        <td colspan="4" style="text-align: right; padding-top: 20px; padding-bottom: 20px"> Mis pedidos |  Mi cuenta  |  calderon.com.mx </td>
+    </tr>
+    <tr>
+        <td colspan="10" style="text-align: right">
+            <h3>Confirmacion de pedido</h3><br />
+            <span>Pedido# {{NUMERO}}</span>
+            
+        </td>
+    </tr>
+    <tr>
+        <td colspan="10" style="border-bottom: 4px #ffa602 solid; font-size: 12px; padding-top: 20px; padding-bottom:  20px ">
+          Hola {{customer.Nombre}},<br/>
+Gracias por tu pedido. Tu solicitud será revisada contra disponibilidad de inventario, de ser confirmada recibirás un correo electrónico con más detalles. Información adicional.
+Los detalles de tu pedido se indican a continuación.    
+        </td>
+    </tr>
+    <tr>
+        <td colspan="5" style=" background-color: #fff5e6 ; width: 50%; font-size: 12px; padding: 20px " valign="top" >
+          Tu fecha de entrega garantizada es:<br/>
+viernes, 13 de septiembre
+<br/>
+Tipo de envío:
+1 día   
+        </td>
+        <td colspan="5" style=" background-color: #fff5e6 ; width: 50%; font-size: 12px; padding: 20px " valign="top">
+           Tu pedido será enviado a:<br/>
+{{customer.Nombre}}<br/>
+{{customer.Direccion}}<br/>
+{{customer.Colonia}}<br/>
+{{customer.Ciudad}}, {{customer.Estado}} {{customer.codigoPostal}}<br/>
+{{customer.Pais}}
+
+        </td>
+    </tr>
+     <tr>
+        <td colspan="10" style=" font-size: 12px; padding-top: 20px; padding-bottom:  20px ">
+          Detalle del Pedido:<br/>
+        </td>
+    </tr>
+    
+    <tr>
+        <td colspan="1" style=" font-size: 12px; ">
+         imagen
+        </td>
+        <td colspan="6" style=" font-size: 12px; ">
+            <span style="text-align: left; font-size: 12px; font-weight: bold; color: #8f8f8f  "> {{detalle.invtid}}</span>
+        <br/>
+        <span style="text-align: left; font-size: 11px; font-weight: bold; color: #b1b1b1  ">
+          {{detalle.descripcion}}
+         </span>
+        </td>
+        <td colspan="1" style=" font-size: 12px; ">
+          {{detalle.cantidad}}
+        </td>
+        <td colspan="1" style=" font-size: 12px; ">
+          {{detalle.precioUnitario}}
+        </td>
+        <td colspan="1" style=" font-size: 12px; ">
+          {{detalle.total}}
+        </td>
+    </tr>
+</table>

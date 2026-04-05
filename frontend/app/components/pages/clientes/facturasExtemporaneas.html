@@ -1,0 +1,234 @@
+<div id="page_content" ng-init="getFacturasRegistradas()">
+    <div id="page_content_inner">
+<style>
+.boxItem { 
+  display: inline-block;
+  border: 3px solid black;
+  padding: 1em;  
+  margin-right: 25em;
+  position: relative;
+}
+.boxItem:before,
+.boxItem:after
+{
+  content:'';
+  width:25em;
+  border-bottom:4px solid;
+  position:absolute;
+  top:50%;
+
+}
+:before {
+  right:100%;
+}
+.boxItem:first-of-type:before,
+.boxItem:last-of-type:after {
+  display:none;
+}
+.boxContainer {
+  white-space:nowrap; 
+  text-align:center;
+}
+body {
+}
+
+</style>
+<style>
+    .small{ font-size: 8px;}
+</style>
+        <div class="md-card uk-margin-medium-bottom">
+            <div class="md-card-content" ng-if="!factura">
+<div class="uk-grid" data-uk-grid-margin=""> 
+    <div class="uk-width-medium-7-10 uk-row-first">
+                        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+                                  <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > Atención a Clientes
+        </h3>
+                    </div>
+                    <div class="uk-width-large-3-10  uk-width-small-1-1">
+                        <form ng-submit="buscarFactura(searchFacturas)">
+<div class="uk-input-group">
+                            <label>Buscar Factura:</label>
+                            <input type="text" class="md-input" name="searchFacturas" ng-model="searchFacturas"  md-input="">
+                            <span class="uk-input-group-addon">
+                                <button class="md-btn"  type="submit"  ><i class="fa fa-search"></i></button></span>
+                          </div>
+                        </form>
+                    </div>
+                </div>
+                    <div class="uk-width-medium-1-1">
+                        Para hacer una reclamación, hacer clic sobre el boton "Aclarar".
+                    </div>
+               
+                <table class="uk-table uk-table-bordered uk-table-striped">
+                    <thead>
+                    <tr>
+                        <th>Factura</th>
+                        <th>Fecha</th>
+                        <th>Status</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr ng-repeat="lf in facEncontradas">
+                        <td>{{lf.factura}}</td>
+                        <td>{{lf.fechaFactura}}</td>
+                        <td>
+                            <a ng-if="lf.valido=='SI'" class="md-btn md-btn-mini md-btn-flat-success md-btn-wave-light waves-effect waves-button waves-light" style="color: #000 " href="javascript:void(0)" ng-click="goReclamar(lf.factura)">{{lf.status}}</a></td>
+                    </tr></tbody>
+                </table>
+            </div>
+            
+            <div class="md-card-content" ng-if="factura">
+                <div class="uk-overflow-container">
+                    <h4 class="heading_b"><a style="cursor:pointer;   " ng-click="regresarLista()"><i class="fa fa-arrow-left"></i> Lista </a>    Factura: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{Factura}}</strong></h4>
+                                        <hr>
+                                        <table class="uk-table uk-table-striped " style=" width: 100%; float: left">
+                    <thead>
+                        <tr class="uk-text-upper">
+                            <th>Codigo / Descripcion</th>
+                            <th>P.U</th>
+                            <th class="uk-text-center">Ped</th>
+                            <th class="uk-text-center">Cantidad /<br/> Aclarar</th>
+                            <th class="uk-text-center">Motivo</th>
+                            <th class="uk-text-center">Imagen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       <tr class="uk-table-middle ng-scope" ng-repeat="dh in dFactura" on-last-repeat="">
+                            <td>
+                                <span class="uk-text-large">{{dh.invtid}}</span><br>
+                                <span class="uk-text-muted uk-text-small">{{dh.Descripcion}}</span>
+                            </td>
+                            <td class="ng-binding">
+                               {{dh.precioUnitario | number:2}}
+                            </td>
+                            <td class="uk-text-center">
+                               {{dh.cantidadPedido}}
+                            </td>
+                             <td  class="uk-text-center">
+                                 <input type="text" ng-model="dh.cantidadAclaracion" size="10" style='text-align:right'> 
+                            </td>
+                            
+                            
+                            <td class="uk-text-center">
+                                <select id="select_demo_2" ng-if="dh.cantidadAclaracion >0" ng-model="dh.reasonCD"  ng-change="seleccionar(dh);"  class="md-input" data-uk-tooltip="{pos:'top'}">
+                            <option value="" disabled="" selected="" hidden="">Select...</option>
+                            <option ng-repeat='cr in lcreason' ng-if=" dh.reasonCD === cr.ReasonCD || dh.autorizado === 3 " ng-value='cr.ReasonCD'>{{cr.descr}}</option>
+                           
+                        </select>
+                            </td>
+                            <td><div ng-if="dh.reasonCD" class="uk-form-file md-btn md-btn-default"  ng-click="openImageWindows(dh)" >
+                                    <i class=" material-icons">&#xe3d3;</i>
+                        </div></td>
+                            <td> <i ng-if="dh.reasonCD"  class="md-icon material-icons"  ng-click="removerItem(dh);">&#xe872;</i></td>
+                        </tr>
+                        
+                    </tbody>
+                    <tfoot>
+                        <tr class="uk-text-upper">
+                            <td colspan="5">Comentarios: <br/>
+                                <textarea cols="30" rows="2" class="md-input md-input-processed"  ng-model="df.comentarios" md-input="" textarea-autosize="" style="width: 100%; overflow-x: hidden; overflow-wrap: break-word; height: 61px;">
+                                    
+                                </textarea>
+                            </td>
+                            <td>
+                                <div class="uk-width-medium-5-5">
+                                    Necesita Guia?<br/>
+                                <span class="icheck-inline">
+                                    <input type="radio" name="guias" id="idSi" icheck  ng-model="df.rguia" ng-checked="sguia" value="1"  />
+                                    <label for="idSi"  class="inline-label">Si</label>
+                                </span>
+                                <span class="icheck-inline">
+                                    <input type="radio" name="guias" id="idNo" icheck  ng-model="df.rguia" ng-checked="nguia" value="0" />
+                                    <label for="idNo" class="inline-label">No</label>
+                                </span>
+                                
+                            </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                                        <div style="text-align: right">        
+            <button class=" md-btn md-btn-flat-default md-btn-wave-light" ng-click="regresarLista()" >REGRESAR</button>
+                                
+            <button class=" md-btn md-btn-success md-btn-wave-light" data-uk-tooltip="{pos:'bottom'}" title="Guardar Aclaracion" data-uk-modal="{target:'#modal_ticketGuardado'}" ng-click="GuardaAclaracion(df)" >GUARDAR</button>
+                                        </div>
+               <!--                         
+                                      
+                <table class="uk-table uk-table-striped " style="width: 20%; float: left">
+                 <thead>
+                        <tr class="uk-text-upper">
+                             <th> <input type="file" id="input-file-a" class="dropify" /></th>
+                        </tr>  
+                 </thead>
+                 <tbody>
+                 <tr class="uk-table-middle ng-scope" ng-repeat="im in dImagenes" on-last-repeat="">
+                            <td>
+                                <span class="uk-text-large">{{im.imagen}}</span><br>
+                                <span class="uk-text-muted uk-text-small">{{No}}</span>
+                            </td>
+                            
+                </tr>     </tbody>     
+                </table>
+                                      
+
+               -->                         
+                                        
+                                        
+                                        
+                                        
+                                    
+                              
+                        
+                                </div>
+                
+            </div>
+        </div>
+    <div id="modal_ticketGuardado" class="uk-modal">
+        <div class="uk-modal-dialog">
+            <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+            <div  class="uk-overflow-container">  
+                    <h4 class="heading_b">Ticket No: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{res.TicketID}}</strong></h4>
+                        <hr>
+                        
+                        Su Aclaración se registró con Éxito: <br/>
+                        Se envia un correo electrónico, para soporte y seguimiento <br/>
+                        
+                                </div>
+        </div>
+    </div>
+
+    <div id="modal_CargaImagenes" class="uk-modal">
+        <div class="uk-modal-dialog">
+            <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+            <div  class="uk-overflow-container">  
+                    <h4 class="heading_b">Cargar Imagenes: <strong style="font-style:italic" class="md-color-deep-orange-A700"></strong></h4>
+                        <hr>
+                        <table>
+                            <tr>
+                                <td>
+                                                                <span class="uk-form-file md-btn">Seleccionar archivo<input id="file-input" type="file" name="file"  onchange="angular.element(this).scope().uploadFileRec(this)"  ng-model="form.image.AtencionClientes"></span>
+                                
+                                </td>
+                                <td>Haga clic en el boton para enviar una imagen</td>
+                            </tr>
+                        <tr ng-repeat="im in listaImagenes">
+                                
+                            <td>
+                                    <label class="small">Codigo</label>
+                                        <br/>
+                                    {{im.invtid}}
+                            </td>
+                            <td>
+                                    <img src="CotizacionesPDF/{{im.custid}}/Soporte/{{im.imagen}}" width="50">
+                                </td>
+                        </tr>
+                            
+                        </table>
+                        
+                                </div>
+        </div>
+    </div>
+
+</div>
+</div>
+    

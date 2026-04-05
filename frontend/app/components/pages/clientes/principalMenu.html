@@ -1,0 +1,207 @@
+<style>
+    @media only screen and (max-width: 600px) {
+        .menu-principal{width: 50%}
+}
+    .colores { background-color: transparent; }
+</style>
+<div id="page_content" > 
+    <div id="page_content_inner">
+        
+        
+        
+        <div class="uk-grid uk-grid-small" data-uk-grid-margin data-uk-grid-match="{target:'.md-card'}">
+            <div class="uk-width-medium-1-1" ng-if="dSession.Perfil > 1" >
+                
+                <div class="md-card"  >
+                    <div class="md-card-content" style="font-size: 11px" >
+                        
+                        <a ng-click="checkSession();backToClientList()" > Clientes </a> >{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  'data-uk-tooltip title="Lista de Clientes" ng-click="backToClientList()" ng-if="dSession.Perfil > 1" >
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe7ef;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">CLIENTES</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            <!--
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" ui-sref="restricted.pages.productos"  data-uk-tooltip title="Catalogo de productos" style='cursor:pointer;  ' >
+                <div class="md-card"   >
+                    <div class="md-card-content" style="text-align: center; " >
+                         <span class="md-list-content"  >
+                        
+                                        <i class="   material-icons uk-text-danger " style="text-align: center; font-size: 70px ; " >&#xE8F0;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">PRODUCTOS</span>
+                                    </a>
+                                    
+                    </div>
+                </div>
+            </div> 
+            -->
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  '  data-uk-tooltip title="Pedidos"  ui-sref="restricted.pages.invoices.list">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content" >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xE53E;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">PEDIDOS</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores"   data-uk-tooltip title="Productos más comprados"  ui-sref="restricted.pages.favoritos">
+                <div class="md-card"   style='cursor:pointer;  '  >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content" >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xE87D;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">MAS COMPRADOS</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>  
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.balance" data-uk-tooltip title="Estado de Cuenta">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"    ui-sref="restricted.pages.balance">
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xE85C;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">BALANCE</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>  
+            
+            
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.rastreoPedidos({invoiceId:0}/{ShipperId:0})" data-uk-tooltip title="Rastreo de Pedidos">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe558;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">RASTREO</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>  
+               
+           <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.backOrders({invoiceId:0})" data-uk-tooltip title="Back Orders">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe419;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">BACKORDER</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div  ng-if="dSession.Perfil > 1" class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.aclientes" data-uk-tooltip title="Atención a Clientes">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe91f;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">ATENCION A CLIENTES</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.ofertasPromociones" data-uk-tooltip title="Atención a Clientes" data-uk-tooltip title="Ofertas y Promociones">
+                <div class="md-card md-card-danger"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class=" "  >
+                        
+                                        <i class="   material-icons  " style="text-align: center; font-size: 70px ;  color: #C00020" >&#xe41d;</i>
+                                    <br/>
+                                    <span  style="font-weight: bold; color: #C00020" >OFERTAS Y PROMOCIONES</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+           <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.misdatos" data-uk-tooltip title="Mis Datos">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content md-btn-flat-primary"  >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe32a;</i>
+                                    <br/>
+                                    <span class="uk-text-small  md-btn-flat-primary " style=" font-weight: bold">MIS DATOS</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.dashboard" data-uk-tooltip title="Comportamiento del lciente"  ng-if="dSession.Perfil > 1">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe8e5;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">ESTADISTICAS</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+            <div class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 menu-principal colores" style='cursor:pointer;  ' ui-sref="restricted.pages.preferencias" data-uk-tooltip title="Configuracion de precios Clientes" ng-if="dSession.Perfil > 1">
+                <div class="md-card"   >
+                    <div class="md-card-content" style='text-align: center; ' >
+                        <span class="md-list-content"   >
+                        
+                                        <i class="   material-icons md-btn-flat-primary " style="text-align: center; font-size: 70px ; " >&#xe8b8;</i>
+                                    <br/>
+                                    <span class="  md-btn-flat-primary " style=" font-weight: bold">CONFIGURACION</span>
+                                    </span>
+                    </div>
+                </div>
+            </div>
+                      
+                                    
+                        
+            
+            
+            
+            
+            
+     
+  
+
+        </div>
+
+        
+
+        
+
+        
+
+
+        
+
+
+        
+
+    </div>
+    <footer id="footer"  style=" font-size: 11px;">
+     <a href="https://www.calderon.com.mx"> © Calderon Autopartes</a>, Todos los derechos reservados.
+</footer>
+</div>

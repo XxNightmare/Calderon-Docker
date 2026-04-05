@@ -1,0 +1,425 @@
+<div id="page_content" ng-init="checkSession()"> 
+        <style>
+            .lineIcon{
+            cursor:pointer;
+            font-size: 12px; width: 15px;}
+            .lineDescription{
+                cursor:pointer;
+                font-size: 12px;
+            }
+            .lineEncontrados{
+            font-size: 12px; width: 15px;}
+        </style>
+        <style>
+        select {
+
+  /* styling */
+  background-color: white;
+  
+  /* reset */
+
+  margin: 0;      
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+color: #212121;
+padding: 5px 5px;
+display: block;
+overflow: hidden;
+position: relative
+  
+}
+.tmin {
+   border:none;
+  border-bottom: thin solid gray;
+  border-radius: 4px;
+  display: inline-block;
+  font: normal;
+  line-height: 1.5em;
+  padding: 0.5em 3.5em 0.5em 1em;
+  width: 100%;
+  margin-bottom:  20px;
+}
+select.minimal {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%),
+    linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+}
+         /*the container must be positioned relative:*/
+select.minimal:focus {
+  background-image:
+    linear-gradient(45deg, green 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, green 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 15px) 1em,
+    calc(100% - 20px) 1em,
+    calc(100% - 2.5em) 0.5em;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+  background-repeat: no-repeat;
+  border-color: green;
+  outline: 0;
+}
+
+.productoImagen { position: relative; top: 0; left: 0; } .marcaImagen { position: absolute; bottom: 45px; left: 0px; } 
+
+.mdn-btn {
+    border: none;
+    border-radius: 2px;
+    min-height: 31px;
+    min-width: 70px;
+    padding: 2px 10px;
+    text-align: center;
+    text-shadow: none;
+    text-transform: uppercase;
+    -webkit-transition: all 280ms ease;
+    transition: all 280ms ease;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    cursor: pointer;
+    -webkit-appearance: none;
+    display: inline-block;
+    vertical-align: middle;
+    font: 200 12px/31px Roboto,sans-serif !important;
+    border-radius: 5px;
+}
+.mdm-btn {
+    border: 1px #e9540d solid   ;
+    border-radius: 2px;
+    min-height: 31px;
+    min-width: 70px;
+    padding: 2px 10px;
+    text-align: center;
+    text-shadow: none;
+    text-transform: uppercase;
+    -webkit-transition: all 280ms ease;
+    transition: all 280ms ease;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    cursor: pointer;
+    -webkit-appearance: none;
+    display: inline-block;
+    vertical-align: middle;
+    font: 200 12px/31px Roboto,sans-serif !important;
+    border-radius: 5px;
+}
+
+
+    </style>
+    
+    <div id="page_content_inner" >
+<!-- inicia lista de clientes -->
+
+
+                         <div class="md-card"   >
+                    
+                             <div class="md-card-toolbar" style="min-width: 330px ">
+                                 <div class="md-card-toolbar-actions" style="font-size:11px; min-width: 330">
+                                     <a ng-if="dSession.Perfil > 1" ng-click="checkSession();backToClientList()" class="uk-hidden-small "> Clientes </a> <span class="uk-hidden-small "> > </span><a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a><span class="uk-hidden-small "> > Productos</span>
+
+                                <a  ng-click="orderByField='stkBasePrc'; reverseSort = !reverseSort"><i class="md-icon material-icons">&#xe263;</i></a>
+                                <a  ng-click="orderByField='invtid'; reverseSort = !reverseSort"><i class="md-icon material-icons">&#xe8f3;</i></a>
+                                
+                                <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right'}">
+                                    <i class="md-icon material-icons">&#xE5D4;</i>
+                                    <div class="uk-dropdown" style=" min-width: 250px; max-height: 300px; overflow-y: auto ">
+                                        <table class="uk-table uk-table-hover">
+                                            <tr ng-click="setLinea('');">
+                                                <td class="lineIcon">
+                                                    <i id="checkbox_demo_{{filtro.idLinea}}" class="md-icon material-icons"  ng-class="elegido">&#xe86c;</i>
+                                                </td>
+                                                <td valing="middle"  class="lineDescription"  >TODOS
+                                                </td>
+                                                <td class="lineEncontrados">   <span  style="float:right; ">--</span></td>
+                                                    
+                                            </tr>
+                                            <tr ng-repeat="li in listaLineas" ng-click="setLinea(li); " ng-if="li.Linea.length > 0" >
+                                                <td class="lineIcon">
+                                                    <i id="checkbox_demo_{{filtro.idLinea}}" class="md-icon material-icons"  ng-class="elegido">&#xe86c;</i>
+                                                </td>
+                                                <td valing="middle"  class="lineDescription"  >{{li.Linea}}
+                                                </td>
+                                                <td class="lineEncontrados">   <span  style="float:right; ">{{li.encontrados}}</span></td>
+                                                    
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                             
+                        </div>
+                             
+                               </div>
+               
+                    <div class="uk-grid uk-grid-divider" data-uk-grid-margin="" >
+                        <div class="uk-width-large-1-1 uk-width-medium-1-1 uk-row-first">
+                            <div class="uk-table uk-table-striped" >
+                               
+                                        <div class="uk-grid-width-small-1-1 uk-grid-width-medium-1-2 uk-grid-width-large-1-3 " data-uk-grid="{gutter: 20, controls: '#products_sort'}" >
+                
+            <div class="uk-width-medium-1-2 uk-width-large-1-3 "   dir-paginate="ca in listaProductos |  orderBy:Ordenar:reverseSort | filter:{idLInea:search} | itemsPerPage: 15 " >
+                                <div class="md-card md-card-hover-img" style="padding:10px; height: 250px">    
+                                    <div class="md-list-content" style=' width: 100%; height: 152px;  '>
+                                            <div data-uk-modal="{target:'#modal_overflow'}" style="cursor:pointer;width: 160px ; max-height: 150px; float:left  " ng-click="zoom(ca)"  >
+                                                <img  src="../simages.php?i={{ca.imagen}}" alt="{{ca.invtid}}"  style=" max-width: 160px ; max-height: 120px; margin-left:auto; margin-right: auto; float: left " class="productoImagen"  >
+                                                <div style=" width: 170px ;height: 30px; float:left">    <img src="images/icons_marcas/{{ca.marca}}.png"  style=" height:40px" /></div>
+                                            </div>
+                                        
+                                            <div style="float:right; width: 135px">
+                                                <span class="md-btn md-btn-primary md-btn-wave-light waves-effect waves-button waves-light"  ng-click="ProCotizar(ca)" style="float:right; width: 100%;  margin-bottom: 4px; " >
+                                                 <span style="  width:100%; font-size: 11px;   text-align: right; ">
+                                                   {{ca.stkBasePrc | currency: "$" : 2 }}  | <i class="material-icons md-24 md-light">&#xe8cc;</i>    
+                                                 </span>
+                                            </span><br/>
+                                            
+                                              
+                                            <a ng-if="dSession.Perfil > 1" class="mdm-btn md-btn-  md-btn-wave-light waves-effect waves-button waves-light" style="float:right; width: 100%; font-size: 11px; margin-bottom: 4px; font-weight: normal; color:black " data-uk-modal="{target:'#existencias'}" ng-click="getExistencias(ca)"   href="javascript:void(0)"> DISPONIBLE {{ca.disponible | number:0 }} + </a>
+                                            <span ng-if="dSession.Perfil == 1" class="mdm-btn   md-btn-wave-light waves-effect waves-button waves-light" style="float:right; width: 100%; font-size: 11px; margin-bottom: 4px; color:black "   > DISPONIBLE  {{ca.disponible | number:0 }}</span>
+                                            <a class="mdm-btn md-btn-wave waves-effect waves-button" style="float:right; width: 100%; font-size: 11px; margin-bottom: 4px; color:black " data-uk-modal="{target:'#modal_full'}" ng-click="getDetalleProducto(ca)"   href="javascript:void(0)"> 
+                                               FICHA TECNICA
+                                               
+                                            </a>
+                                            <a class="mdm-btn md-btn-wave waves-effect waves-button" style="float:right; width: 100%; font-size: 11px; margin-bottom: 4px; color:black " data-uk-modal="{target:'#componentes'}" ng-click="getComponentes(ca.invtid)"   href="javascript:void(0)"> 
+                                              COMPONENTES
+                                            </a>
+                                        </div>
+                                                
+    
+                                        
+                                    </div>
+                                        <span class="uk-text-small uk-text-muted"> <span style="color : #FF5000; font-weight: bold; font-size: 15px"> {{ca.invtid}} </span> <!-- Pack:{{ca.standardPack}} --><br/> {{ca.descr}}</span>       
+                                </div>
+                </div>
+                                   </div>
+                               
+                               
+                               
+                               
+                               
+                        </div>
+                    </div>
+                   <!--  <hr class="uk-grid-divider"> -->
+                                                <dir-pagination-controls boundary-links="true" template-url="app/templates/dirPagination.tpl.html"></dir-pagination-controls>
+
+            </div>
+                       
+        <!-- termina lista de clientes -->
+        
+        <!-- LISTA VENDEDORES -->
+        <!-- TERMINA LISTA DE VENDEDORES-->
+        
+          
+</div>
+</div>
+<div class="uk-modal uk-modal-card-fullscreen" id="modal_full">
+    <div class="uk-modal-dialog uk-modal-dialog-blank">
+        <div class="md-card uk-height-viewport">
+            <div class="md-card-toolbar">
+                <div class="md-card-toolbar-actions">
+                    <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right'}">
+                        <i class="md-icon material-icons">&#xE5D4;</i>
+                            <div class="uk-dropdown">
+                                <ul class="uk-nav">
+                                    <li><a href="#">Action 1</a></li>
+                                    <li><a href="#">Action 2</a></li>
+                                </ul>
+                            </div>
+                    </div>
+                </div>
+                <span class="md-icon material-icons uk-modal-close">&#xE5C4;</span>
+                <h3 class="md-card-toolbar-heading-text">
+                    Regresar a la busquedas
+                </h3>
+            </div>
+            <div class="md-card-content">
+                <div ng-include="'app/components/pages/clientes/productosDetalle.html'">
+                </div>                  
+            </div>
+        </div>
+    </div>
+</div>
+                        <div id="modal_overflow" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Codigo: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{zoomIn.codigo}}</strong></h2>
+                                        <hr>
+                                        <img  src="../imagenes.php?i={{zoomIn.image}}&tipo=2" alt="" style="width: 300px; margin-left:auto; margin-right: auto" />
+                                    <hr>
+                                    <p  style="color: #666666; font-style: italic; font-size: 12px ">{{zoomIn.descripcion}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="modal_Cotizacion" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        
+                                        <table class="uk-table uk-table-striped ">
+                                            <tr>
+                                                <td>{{cotizar.producto}}</td>
+                                                    <td   style="text-align:right; font-weight: bold; font-size: 15px" >
+                                                        <input type="text" ng-if="dSession.Perfil > 1" min="{{precio.Minimo}}" onblur="checkPrecio(precio, cotizar.precio)"  prefix="$"  ng-model="cotizar.precio" placeholder="Precio" style="border:none; border-bottom: 2px #4c4c4c solid; text-align: right; font-size: 15px; background-color: transparent;"  />
+                                                  <span ng-if="dSession.Perfil == 1">{{cotizar.precio}} 
+                                                  
+                                                  </span>
+                                                  <input ng-if="dSession.Perfil == 1" type="hidden" ng-model="precio.siteId=dSession.SiteId">
+                                                    </td>
+                                                     <td>+IVA: {{cotizar.precio * 1.16 | number:2}}</td>
+                                            </tr>
+                                            <tr><td colspan="3"><span class="uk-text-muted " style='font-size:10px'> {{cotizar.descr|limitTo:80}}</span></td></tr>
+                                            <tr>
+                                                <td >
+                                                    <input type="text"  ng-model="cotizar.cantidad" id="cotizarCantidad" ng-keypress="enviarCotizarEnter($event, cotizar, precio)"  placeholder="Cantidad" style="border:none; border-bottom: 2px #4c4c4c solid; text-align: center; font-size: 15px; width: 100%" />
+                                                </td>
+                                                <td colspan="1" style=" text-align: right;">
+                                                    <span  style="text-align:right; font-size:15px; font-weight: bold;">${{cotizar.cantidad * cotizar.precio | number:2}}</span>
+                                                </td>
+                                                 <td>+IVA: {{cotizar.cantidad * cotizar.precio * 1.16 | number:2}}</td>
+                                            </tr>
+                                            <tr >
+                                                <td colspan="3" ><span style=" display: none" >{{cotizar.standardPack}}   </span>
+                                                    
+                                                    <select ng-if="dSession.Perfil > 1" ng-model="precio.siteId" class="minimal tmin"  >
+                                                        <option ng-repeat="e in ExistSurtir" ng-selected="e.SiteID === SiteId" ng-value="e.SiteID"  >{{e.Descripcion}} {{e.Disponible}}</option>
+                                                    </select>
+                                                    <button ng-if="precio.siteId" class=" uk-width-xlarge-1-1 md-btn md-btn-success md-btn-wave-light" ng-click="enviarCotizar(cotizar, precio)" >GUARDAR</button>
+                                                   </td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td>Clientes</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-success" ng-click="getTotal(precio.precioCliente,1)">{{precio.precioCliente}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1 || showSugerido == 1 ">
+                                                <td>Sugerido</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-warning" ng-click="getTotal(precio.MinSugerido, 1)">{{precio.MinSugerido}}</button></td>
+                                            </tr>
+                                            <tr ng-if="precio.showPrice == 1 ">
+                                                <td>Precio Reciente {{precio.fechaUltimaVenta}}</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-twitter " ng-click="getTotal(precio.ultimoPrecio, 1)">{{precio.ultimoPrecio}}</button></td>
+                                            </tr>
+                                            
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo</td>
+                                                <td colspan="2" style="text-align: right" ><button class="md-btn md-btn-mini md-btn-default" ng-click="getTotal(precio.Minimo, 1)">{{precio.Minimo}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 1</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn" style=" background-color: #666666" ng-click="getTotal(precio.Min1, 1)">{{precio.Min1}}</button></td>
+                                            </tr> 
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 2</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-success" style=" background-color: #7f7f7f" ng-click="getTotal(precio.Min2,1)">{{precio.Min2}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 3</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-success" style=" background-color: #999999" ng-click="getTotal(precio.Min3, 1)">{{precio.Min3}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 4</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini" style=" background-color: #b2b2b2  " ng-click="getTotal(precio.Min4, 1)">{{precio.Min4}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 5</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini" style=" background-color:  #cccccc" ng-click="getTotal(precio.Min5, 1)">{{precio.Min5}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 6</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini" style=" background-color: #e5e5e5  " ng-click="getTotal(precio.Min6, 1)">{{precio.Min6}}</button></td>
+                                            </tr>
+                                            <tr ng-if="dSession.Perfil > 1">
+                                                <td>Minimo + 7</td>
+                                                <td colspan="2" style="text-align: right"><button class="md-btn md-btn-mini md-btn-success" style="background-color: #4c4c4c " ng-click="getTotal(precio.Min7,1)">{{precio.Min7}}</button></td>
+                                            </tr>
+                                            
+                                            
+                                            
+                                            
+                                                                        </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="existencias" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Codigo: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{zoomIn.codigo}}</strong></h2>
+                                        <hr>
+                                        <table class="uk-table uk-table-striped uk-text-nowrap">
+                            <thead>
+                            <tr>
+                                <th class="uk-width-2-10">Codigo</th>
+                                <th class="uk-width-5-10 uk-text-left">Descripcion</th>
+                                <th class="uk-width-2-10 uk-text-center">Disponibles</th>
+                              
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr  ng-repeat="d in exitencias">
+                                <td>{{d.invtid}}</td>
+                                <td>{{d.Descripcion}}</td>
+                                <td class="uk-text-left">{{d.Disponible}}</td>
+                            </tr>
+                            
+                            </tbody>
+                        </table>
+                                </div>
+                            </div>
+                        </div>
+
+
+<div id="componentes" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        COMPONENTES DIFERENTES MARCAS
+                                        <hr>
+                                        <table class="uk-table uk-table-striped">
+                                            <tr ng-repeat="d in componentes"  class="ng-scope">
+                                                <td style="padding:0px" >
+                                                    <img style='width:110px' src="simages.php?i={{d.imagen}}"  alt="" >
+                                                </td>
+                                                <td >
+                                                    <span class="md-list-heading ng-binding">{{d.invtid}}</span>
+                                                    <span class="uk-text-small uk-text-muted ng-binding">{{d.marca}} {{d.descr}}</span>
+                                                </td>
+                                                <td >
+                                                    <button class="uk-button uk-button-primary" ng-click="cotizarRel(d);" style="width: 50px; font-size: 11px">${{d.stkBasePrc | number : 2}}</button>
+                                                </td>
+                                            </tr> 
+                                       </table>
+                                        
+                                        
+                                        
+                                      
+                               
+                            </div>
+                        </div>
+</div>
+<!--
+<div class="md-fab-wrapper">
+    <a class="md-fab md-fab-accent" href="#">
+        <i class="material-icons">&#xE145;</i>
+    </a>
+</div>
+
+-->
+
+

@@ -1,0 +1,142 @@
+<div id="page_content" ng-init="checkSession(); getFacturasVencidas()">
+    <div id="page_content_inner">
+<!-- inicia lista de clientes -->
+    <div class="uk-width-medium-1-1" ng-if="dSession.Perfil > 1" >
+       
+
+<div class="md-card"  >
+    <div class="md-card-content">
+   <div class="uk-width-medium-7-10 uk-row-first">
+                        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size:10px">
+
+                                  <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> >  Facturas
+        </h3>
+                    </div>
+    </div><br/>
+            <div class="md-card-content">
+                                <div class="md-input-wrapper">
+
+                    <label for="search">Numero o Nombre del cliente...</label>
+                    <input id="search" class="md-input ng-scope ng-isolate-scope md-input-processed"  ng-model="search"  md-input="" type="search">
+                                </div>
+                    <div class="uk-grid uk-grid-divider" >
+                        <div class="uk-width-large-1-1 uk-width-medium-1-1 uk-row-first">
+                            <table  class="uk-table uk-table-striped"  style="font-size: 10px" >
+                            <tbody  ng-repeat='h in Headers | filter : {custid:search}'  >
+                                <tr class="md-card-primary " style="background-color: #999999" >
+                                    <th colspan="4" class="uk-hidden-small" >{{h.custid}} <br/> 
+                                                {{h.name}} <br/>
+                                                 Limite: {{h.Crlmt}} <br/>
+                                                 {{h.descr}}
+                                </th>
+                                <th colspan="3" class="uk-hidden-large" >{{h.custid}} <br/> 
+                                                {{h.name}} <br/>
+                                                 Limite: {{h.Crlmt}} <br/>
+                                                 {{h.descr}}
+                                </th>
+                                <th colspan="1" style=" text-align: right" > <span style="font-size:20px;"> {{h.vendedor}}</span></th>
+                            </tr>
+                            <tr ng-repeat="ord in Detalle " ng-if='h.custid==ord.custid'>
+                               
+                                <td>{{ord.Documento}}</td>
+                                <td class="uk-hidden-small">{{ord.fecha}}</td>
+                                <td >{{ord.Vencimiento}}</td>
+                                <td>{{ord.Monto}}</td>
+                                <td style="text-align: right"><span style="width:60px; text-align: right" ng-class="{'uk-badge': ord.Tipo === 'NotaCredito',  'uk-badge uk-badge-success': (ord.Tipo === 'Factura' && ord.Estatus==='Vencida')}">{{ord.Saldo}}</span></td>
+                                
+                            </tr>
+                            
+                            </tbody>
+                            
+                        </table>
+                            
+                            <table class="uk-table uk-table-striped">
+                                <tr ng-repeat="d in listFacturasVencidas">
+                                <td  >{{d.Tipo}}</td>
+                                <td class="uk-text-center">{{d.Documento}}</td>
+                                <td class="uk-text-center">{{d.Fecha}}</td>
+                                <td class="uk-text-center" >{{d.Vencimiento}}</td>
+                                <td class="uk-text-center"><span ng-class="{'uk-badge': d.Tipo === 'NotaCredito',  'uk-badge uk-badge-success': (d.Tipo === 'Factura' && d.Estatus==='Vencida')}">{{d.Estatus}}</span></td>
+                                <td class="uk-text-center">{{d.Monto | number : 2}}</td>
+                                <td class="uk-text-center">{{d.Saldo | number : 2}}</td>
+                        </tr>
+                            </table>
+                            
+                            
+                            
+                        </div>
+                        
+                        
+                        
+                    </div>
+                   <!--  <hr class="uk-grid-divider"> -->
+                    
+            </div>
+        </div> 
+        <!-- termina lista de clientes -->
+        
+        
+        <!-- TERMINA LISTA DE VENDEDORES-->
+        
+        <!-- LISTA DE JEFATURAS -->
+        
+        
+
+    </div>
+</div>
+</div>
+<!--
+<div class="md-fab-wrapper">
+    <a class="md-fab md-fab-accent" href="#">
+        <i class="material-icons">&#xE145;</i>
+    </a>
+</div>
+
+-->
+<div id="aFactura" class="uk-modal">
+        <div class="uk-width-medium-1-4" >
+                            
+                        </div>
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    
+                                      <div class="uk-overflow-container">  
+                                          <span style="color:red; font-weight: bold"> Nota:</span>  Verficar el correo electronico a quien se enviará... ";".
+                                        <hr>
+                                        <table class="uk-table">
+                                            <tr>
+                                                <td class="etiquetas" >
+                                                    <label>e-mail:</label>
+                                                </td>
+                                                 <td >
+                                                  <input type="text"  ng-model="dFactura.email"  class="md-input uk-width-xlarge-1-1 " />
+                                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="etiquetas" >
+                                                Asunto:
+                                                </td>
+                                                <td >
+                                                  <input type="text"  ng-model="dFactura.asunto"  class="md-input uk-width-xlarge-1-1" />
+                                                </td>
+                                                
+                                            </tr> 
+                                        <tr>
+                                            <td colspan="2" >
+                                                <div class="uk-form-row">
+                            <label>Mensaje</label>
+                            <textarea ng-model="dFactura.mensaje" cols="30" rows="4" class="md-input"  md-input textarea-autosize>
+                            </textarea>
+                                                </div>
+                                                </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                              <button class=" uk-width-xlarge-1-1 md-btn md-btn-success md-btn-wave-light" ng-click="enviarFactura(dFactura)" >ENVIAR</button>
+                                            </td>    
+                                            </tr>
+                                        </table> 
+                                </div>
+                            </div>
+                        </div>

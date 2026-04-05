@@ -1,0 +1,119 @@
+
+<div id="page_content">
+    <div id="page_content_inner">
+<style>
+.boxItem { 
+  display: inline-block;
+  border: 3px solid black;
+  padding: 1em;  
+  margin-right: 25em;
+  position: relative;
+}
+.boxItem:before,
+.boxItem:after
+{
+  content:'';
+  width:25em;
+  border-bottom:4px solid;
+  position:absolute;
+  top:50%;
+
+}
+:after {
+  left:100%;
+}
+:before {
+  right:100%;
+}
+.boxItem:first-of-type:before,
+.boxItem:last-of-type:after {
+  display:none;
+}
+.boxContainer {
+  white-space:nowrap; 
+  text-align:center;
+}
+body {
+}</style>
+        <div id="Detalle_Factura" >
+                            <div class="u">
+                                
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Factura: <strong style="font-style:italic" class="md-color-deep-orange-A700">{{Factura}}</strong></h2>
+                                        <hr>
+                                        <table class="uk-table uk-table-striped " style=" width: 70%; float: left">
+                    <thead>
+                        <tr class="uk-text-upper">
+                            <th>Codigo / Descripcion</th>
+                            <th>P.U</th>
+                            <th class="uk-text-center">Cant</th>
+                            <th class="uk-text-center">Total</th>
+                            <th class="uk-text-center"><i class="fa fa-check"></i></th>
+                            <th class="uk-text-center">Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       <tr class="uk-table-middle ng-scope" ng-repeat="dh in dFactura" on-last-repeat="">
+                            <td>
+                                <span class="uk-text-large">{{dh.invtid}}</span><br>
+                                <span class="uk-text-muted uk-text-small">{{dh.Descripcion}}</span>
+                            </td>
+                            <td class="ng-binding">
+                               {{dh.precioUnitario | number:2}}
+                            </td>
+                            <td class="uk-text-center">
+                               {{dh.Cantidad}}
+                            </td>
+                            
+                            <td class="uk-text-center">
+                               {{dh.precioUnitario * dh.Cantidad | number : 2 }}
+                            </td>
+                            <td class="uk-text-center">
+                                <input type="checkbox" ng-model="dh.seleccionado">
+                            </td>
+                            <td class="uk-text-center">
+                                <select id="select_demo_2" ng-if="dh.seleccionado" ng-model="dh.motivo" ng-change="seleccionar(dh);"  class="md-input" data-uk-tooltip="{pos:'top'}">
+                            <option value="" disabled="" selected="" hidden="">Select...</option>
+                            <option ng-repeat='cr in lcreason' ng-value='cr.ReasonCD'>{{cr.descr}}</option>
+                           
+                        </select>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+                                        
+                                      
+                <table class="uk-table uk-table-striped " style="width: 20%; float: left">
+                 <thead>
+                        <tr class="uk-text-upper">
+                             <th> <input type="file" id="input-file-a" class="dropify" /></th>
+                        </tr>  
+                 </thead>
+                 <tbody>
+                 <tr class="uk-table-middle ng-scope" ng-repeat="im in dImagenes" on-last-repeat="">
+                            <td>
+                                <span class="uk-text-large">{{im.imagen}}</span><br>
+                                <span class="uk-text-muted uk-text-small">{{No}}</span>
+                            </td>
+                            
+                </tr>     </tbody>     
+                </table>
+                                      
+
+                                                                                    
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    
+                              
+                        
+                                </div>
+                            </div>
+                        </div>
+    
+</div>
+</div>
+    

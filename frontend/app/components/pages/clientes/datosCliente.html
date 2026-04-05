@@ -1,0 +1,145 @@
+<div ng-controller="cliente_Datos" id="page_content" ng-init="checkSession(); getDClientes(dSession.custid);">
+    <div id="page_content_inner">
+            <div class="md-card" >
+                <div class="md-card-toolbar">
+                    <h3 class="md-card-toolbar-heading-text large" id="invoice_name">
+                        <a ng-if="dSession.Perfil > 1" ng-click="backToClientList()"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > Mis Datos
+                    </h3>
+                </div>
+                <div class="md-card-content">
+                
+                <div class="uk-grid" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        <div class="uk-form-row">
+                            <div class="uk-grid">
+                                <div class="uk-width-medium-4-10">
+                                    <label>Razón Social</label>
+                                    <input type="text" ng-model="dg.BillName" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-2-10">
+                                    <label>RFC</label>
+                                    <input type="text" ng-model="dg.TaxRegNbr" class="md-input" md-input />
+                                </div>
+                                    <div class="uk-width-medium-4-10">
+                                    <label>Direccion</label>
+                                    <input ng-model="dg.BillAddr1" type="text" class="md-input" md-input />
+                                </div>
+                                </div>
+                            <div class="uk-grid">
+                                
+                                 <div class="uk-width-medium-2-10">
+                                    <label>Colonia</label>
+                                    <input type="text" ng-model="dg.BillAddr2" class="md-input" md-input />
+                                </div>                                 
+                                <div class="uk-width-medium-2-10">
+                                    <label>Del/Municipio</label>
+                                    <input  type="text" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-2-10">
+                                    <label>Ciudad</label>
+                                    <input type="text" ng-model="dg.BillCity" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-2-10">
+                                    <label>Estado</label>
+                                    <input type="text" ng-model="dg.BillState" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-2-10">
+                                    <label>C.P.</label>
+                                    <input type="text" ng-model="dg.BillZip" class="md-input" md-input />
+                                </div>
+                            </div>
+                           
+                           <h4    class="heading_b uk-margin-bottom">Datos de Contacto</h4>
+                            <hr>
+                            <div class="uk-grid">
+                                
+                                 <div class="uk-width-medium-1-5">
+                                    <label>Telefono</label>
+                                    <input type="text" ng-model="dg.BillPhone" class="md-input" md-input />
+                                </div>                                 
+                                <div class="uk-width-medium-1-5">
+                                    <label>Fax</label>
+                                    <input  type="text" ng-model="dg.BillFax" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-1-5">
+                                    <label>Correo Electronico</label>
+                                    <input type="text" ng-model="dg.EmailAddr" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-1-5">
+                                    <label>Referencia Bancaria</label>
+                                    <input type="text" ng-model="dg.ReferenciaBancaria" class="md-input" md-input />
+                                </div>
+                                <div class="uk-width-medium-1-5">
+                                    <label>Referencia PayCash</label><br/>
+                                    <a href="" ng-click="openBarCode(dg.ReferenciaPayCash)"> <span class="uk-badge uk-badge-info ">{{dg.ReferenciaPayCash}}</span></a>
+                                </div>
+                                
+                            </div>
+                            
+                            <h4    class="heading_b uk-margin-bottom">Direcciones de Entrega</h4>
+                            <hr>
+                            <table datatable="ng" class="uk-table" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                         
+                           <th>Direccion</th>
+                           <th>Contacto</th>
+                            <th>Telefono</th>
+                            <th>Fax</th>
+                            <th>CP</th>
+                            <th>Seleccione</th>
+                        </tr>
+                    </thead>
+                    <tfoot>
+                        <tr>
+                            <th>Direccion</th>
+                            <th>Contacto</th>
+                            <th>Telefono</th>
+                            <th>Fax</th>
+                            <th>CP</th>
+                            <th>Seleccione</th>
+                        </tr>
+                    </tfoot>
+                    <tbody>
+                        <tr ng-repeat="de in dirEntrega">
+                            <td>{{de.eAddr1}}, {{de.eAddr2}}, {{de.eCity}},{{de.eState}}, {{de.eCountry}}</td>
+                            <td>{{de.eName}}</td>
+                            <td>{{de.ePhone}}</td>
+                            <td>{{de.eFax}}</td>
+                            <td>{{de.eZip}}</td>
+                            <td> 
+                                    <input type="radio" name="radio_demo" id="radio_demo_1" icheck ng-model="dirEnvio" value="{{de.eZip}}" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                            
+                        </div>
+                        
+                   
+                        
+                        
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+    <div id="modal_payCash" class="uk-modal">
+        <div class="uk-modal-dialog" style="height: 265px">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                      <img src="imgPayCash.php?i={{imgPayCash}}"  width="100%" style="height: 200px">
+                                <div style="text-align: center; font-size: 30px; font-weight: bold "> {{imgPayCash}}</div>
+                            </div>
+                        </div>
+</div>
+        
+        
+
+        
+
+        
+        
+

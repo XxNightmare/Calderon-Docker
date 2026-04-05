@@ -1,0 +1,173 @@
+<style>
+    
+    .ExcelTableXP {
+	border: 1px solid #716F64;
+	border-width: 1px 0px 0px 1px;
+	font-size: 10pt;
+	font-family: arial;
+	border-spacing: 0px;
+	border-collapse: collapse;
+}
+
+.ExcelTableXP TH {
+    background-color: #f1f1f1 ;
+	border: 1px solid #ACA899;
+	border-width: 0px 1px 1px 0px;
+	font-weight: normal;
+}
+
+.ExcelTableXP TD {
+	border: 0px;
+	background-color: white;
+	padding: 0px 4px 0px 2px;
+	border: 1px solid #C0C0C0;
+	border-width: 0px 1px 1px 0px;
+}
+
+.ExcelTableXP TD.heading {
+	background-color: #f1f1f1;
+	text-align: center;
+	padding: 0px 0px 0px 0px;
+	border: 1px solid #ACA899;
+	border-width: 0px 1px 1px 0px;
+}
+.heading{min-width: 10px; padding: 5px}
+
+</style><div class="md-card md-card-single main-print" id="invoice" single-card ng-init='getCotizaciones()'>
+    <div class="md-card-toolbar">
+        <h3 class="md-card-toolbar-heading-text large" id="invoice_name" style="font-size: 10px">
+            <a ng-if="dSession.Perfil > 1"  ui-sref="restricted.pages.contact_list"> Clientes </a> > <a ui-sref="restricted.pages.inicio">{{dSession.nombreCliente}}  <span style="font-weight: bold">{{dSession.custid}}</span></a> > Cotizaciones
+            / <a  ng-click="nuevaCotizacion()"> Nueva </a>
+        </h3>
+                                
+    </div>
+    <div class="md-card-content">
+                               <div class="uk-grid">
+                    <div class="uk-width-1-1">
+                        <div id="file_upload-drop" class="uk-file-upload">
+                            <p class="uk-text"> Arrastre el archivo en esta area</p>
+                            <p class="uk-text-muted uk-text-small uk-margin-small-bottom">o</p>
+                            <span class="uk-form-file md-btn">Seleccionar archivo<input id="file_upload-select" type="file" ng-model="file_upload.input_1"></span>
+                        </div>
+                        <div id="file_upload-progressbar" class="uk-progress uk-hidden">
+                            <div class="uk-progress-bar" style="width:0">0%</div>
+                        </div>
+                    </div>
+                </div>
+        <p class="uk-text-center uk-text-large uk-margin-large-top">
+            Haga click <a ui-sref="restricted.pages.invoices.add" class="uk-badge uk-badge-success"><strong>+</strong></a> En el boton para agregar una nueva cotizacion<br>
+            <span class="uk-text-muted">o</span><br>
+            abra una cotizacion de la lista.
+        </p>
+        
+        
+  <p class="uk-text-center uk-text-large uk-margin-large-top">
+Un ejemplo de como debe quedar la plantilla. Adicionalmente puede descargarla <a href='../libs/pedidos.xlsx'>Aqui. </a> 
+        </p>    
+        
+<table id="TheTable"
+border="1"
+class="ExcelTableXP" style="width:100%"
+>
+<tr><th class="heading">&nbsp;</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >1</td>
+    <td align="left" valign="bottom" >042-018-S4</td>
+    <td align="left" valign="bottom">BOBINA PASO DIESEL 24V COMPLETO NEGRO 3035344</td>
+    <td align="right" valign="bottom">413.37</td>
+    <td align="right" valign="bottom" >1</td><td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >2</td>
+    <td align="left" valign="bottom" >012-001-E2</td>
+    <td align="left" valign="bottom">CAMPANA FORD PICK-UP STD 94 9008047005</td>
+    <td align="right" valign="bottom">361</td>
+    <td align="right" valign="bottom" >2</td><td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >3</td>
+    <td align="left" valign="bottom" >005-165-F0</td>
+    <td align="left" valign="bottom">SOLENOIDE CHEV.BLAZER,S10 V8 PMGR 12V 3T. 66132 D261001N USA</td>
+    <td align="right" valign="bottom">182.25</td>
+    <td align="right" valign="bottom" >2</td><td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >4</td>
+    <td align="left" valign="bottom" >005-067-P5</td>
+    <td align="left" valign="bottom">SOLENOIDE DELCO 42MT 12V.D.REMY 4 TERM. 1115593</td>
+    <td align="right" valign="bottom">868.94</td>
+    <td align="right" valign="bottom" >2</td>
+    <td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >5</td>
+    <td align="left" valign="bottom" >041-021-F2</td>
+    <td align="left" valign="bottom">UNIDAD 4416R 12V ROJA LISA GE</td>
+    <td align="right" valign="bottom">120.83</td>
+    <td align="right" valign="bottom" >6</td>
+    <td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >6</td>
+    <td align="left" valign="bottom" >007-040-M8</td>
+    <td align="left" valign="bottom">BALERO PERFECT FIT USA    608-2RS  ALT.  608-2RS</td>
+    <td align="right" valign="bottom">11.5</td>
+    <td align="right" valign="bottom" >10</td>
+    <td>06</td>
+</tr>
+<tr>
+    <td align="left" valign="bottom" class="heading" >7</td>
+    <td align="left" valign="bottom" >012-024-A6</td>
+    <td align="left" valign="bottom">CAMPANA DELCO 28MT M.BENZ ECOPOWER SMDEA149</td>
+    <td align="right" valign="bottom">222</td>
+    <td align="right" valign="bottom" >10</td>
+    <td>06</td>
+</tr>
+</table
+>
+    </div>
+</div>
+<div id="importFile" class="uk-modal">
+                            <div class="uk-modal-dialog">
+                                <button type="button" class="uk-modal-close uk-close uk-close-alt"></button>
+                                    <div class="uk-overflow-container">
+                                        <h2 class="heading_b">Correctos: {{nImportados}}  Errores: {{errores}}</h2>
+                                        <hr>
+                                        <table class="uk-table uk-table-striped ">
+                            <thead>
+                            <tr>
+                                <th class="uk-width-2-10 ">Codigo</th>
+                                <th class="uk-width-5-10 uk-text-left">Descripcion</th>
+                                <th class="uk-width-2-10 uk-text-center">Precio</th>
+                                <th class="uk-width-2-10 uk-text-center">Cantidad</th>
+                                <th class="uk-width-2-10 uk-text-center">Almacen</th>
+                              
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr  ng-repeat="d in pImportados" >
+                                <td ng-class="d.clase">{{d.codigo}}</td>
+                                <td ng-class="d.clase">{{d.descripcion}}</td>
+                                <td class="uk-text-left" ng-class="d.clase">{{d.precio}}</td>
+                                <td class="uk-text-left" ng-class="d.clase">{{d.cantidad}}</td>
+                                <td class="uk-text-left" ng-class="d.clase">{{d.siteid}}</td>
+                            </tr>
+                            <tr  ng-repeat="de in pErrores" >
+                                <td ng-class="de.clase">{{de.codigo}}</td>
+                                <td ng-class="de.clase">{{de.descripcion}}</td>
+                                <td class="uk-text-left" ng-class="de.clase">{{de.precio}}</td>
+                                <td class="uk-text-left" ng-class="de.clase">{{de.cantidad}}</td>
+                                <td class="uk-text-left" ng-class="de.clase">{{de.siteid}}</td>
+                            </tr>
+                            
+                            
+                            
+                            </tbody>
+                        </table>
+                                </div>
+                                <button  class=" uk-width-xlarge-1-1 md-btn md-btn-success md-btn-wave-light" ng-click="cotizarImportados()" >COTIZAR</button>
+                            </div>
+                        </div>
+<!--  -->
+
+    
