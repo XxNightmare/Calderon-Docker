@@ -1,0 +1,38 @@
+# =============================================================================
+# .gitignore — Calderon Docker Monorepo
+# =============================================================================
+
+# Variables de entorno con credenciales reales
+backend/.env.docker
+backend/.env
+backend/.env.*
+!backend/.env.docker.example
+
+# Dependencias PHP (se instalan con composer install)
+backend/vendor/
+
+# Cache y archivos generados por Laravel
+backend/bootstrap/cache/*.php
+backend/storage/logs/*.log
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+
+# Frontend: dependencias (se instalan con bower install)
+# Comentar esta línea si se quieren incluir en el repo para distribución
+# frontend/bower_components/
+
+# Node modules
+frontend/node_modules/
+node_modules/
+
+# IDE y OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker volumes locales
+docker-volumes/
