@@ -1,0 +1,8 @@
+# Forzar LF en scripts shell para compatibilidad Linux/Docker
+*.sh text eol=lf
+
+# Archivos de configuración Nginx
+*.conf text eol=lf
+
+# Resto de archivos de texto con detección automática
+* text=auto
